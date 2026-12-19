@@ -37,41 +37,23 @@ export default function Landing() {
         </div>
       </nav>
 
-      <header className="border-b border-line">
-        <div className={`${W} grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]`}>
-          <div className={`${P} py-10 lg:py-16 border-b lg:border-b-0 lg:border-r border-line flex flex-col justify-center`}>
-            <h1 className="text-3xl sm:text-4xl lg:text-[46px] font-light max-w-[14ch]">
-              {fmt(broken)} Composio tools don’t work with ChatGPT.
+      <header id="dashboard" className="border-b border-line scroll-mt-[52px]">
+        <div className={W}>
+          <div className={`${P} pt-14 pb-10 lg:pt-20 lg:pb-12`}>
+            <h1 className="text-3xl sm:text-4xl lg:text-[46px] font-light max-w-[24ch]">
+              {fmt(broken)} Composio tools don’t work with ChatGPT. This finds them and fixes them.
             </h1>
-            <p className="mt-5 text-[16px] text-[#646464] leading-relaxed max-w-[44ch]">
-              This finds every one, says exactly why, and fixes {fmt(healStats.fixed)} of them automatically. Here is a real one. Flip it to see the fix.
-            </p>
-            <div className="mt-7 flex flex-wrap gap-3">
+            <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/dashboard" className="btn">
                 Open the dashboard
               </Link>
-              <a href="#use" className="btn-quiet">
-                Use it in your app
+              <a href="#example" className="btn-quiet">
+                See one fixed
               </a>
             </div>
           </div>
-          <div className={`${P} py-10 lg:py-14 bg-bg-subtle`}>
-            <Specimen />
-          </div>
-        </div>
-      </header>
-
-      <section id="dashboard" className="border-b border-line scroll-mt-[52px]">
-        <div className={`${W}`}>
-          <div className={`${P} py-14 lg:py-16 border-b border-line flex flex-wrap items-end justify-between gap-4`}>
-            <div>
-              <h2 className="text-[26px]">The whole catalog, on one screen</h2>
-              <p className="mt-2 text-[15px] text-body max-w-[60ch]">Which apps break, why, and how many can be fixed. This is the live dashboard.</p>
-            </div>
-          </div>
-
-          <div className="px-4 sm:px-8 pt-8 lg:pt-12 bg-bg-subtle">
-          <div className="relative rounded-t-[6px] border border-b-0 border-line-strong bg-paper overflow-hidden shadow-[0_1px_0_rgba(0,0,0,0.04),0_12px_40px_-12px_rgba(0,0,0,0.12)]">
+          <div className="px-4 sm:px-10 lg:px-16 pt-10 lg:pt-16 bg-[radial-gradient(120%_90%_at_20%_0%,#fbe3df_0%,#f3ece9_45%,#ecebf3_100%)] border-t border-line">
+          <div className="relative mx-auto max-w-[1180px] rounded-t-[6px] border border-b-0 border-line-strong bg-paper overflow-hidden shadow-[0_2px_0_rgba(0,0,0,0.03),0_30px_70px_-30px_rgba(60,40,30,0.35)]">
             <div className="h-10 px-4 flex items-center gap-3 border-b border-line bg-paper">
               <span className="flex gap-1.5" aria-hidden>
                 <span className="w-2.5 h-2.5 rounded-full bg-line-strong" />
@@ -107,13 +89,27 @@ export default function Landing() {
                 </div>
               </div>
             </div>
-            <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-bg-subtle to-transparent pointer-events-none" />
+            <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#f4ece8] to-transparent pointer-events-none" />
             <div className="absolute inset-x-0 bottom-6 flex justify-center">
               <Link href="/dashboard" className="btn shadow-lg">
                 Open the dashboard
               </Link>
             </div>
           </div>
+          </div>
+        </div>
+      </header>
+
+      <section id="example" className="border-b border-line scroll-mt-[52px]">
+        <div className={W}>
+          <div className={`${P} py-14 lg:py-16 border-b border-line`}>
+            <h2 className="text-[26px]">One real tool, before and after</h2>
+            <p className="mt-2 text-[15px] text-body max-w-[60ch]">Three tools from the catalog, one for each way a tool breaks. Flip between how Composio ships it and the fixed version.</p>
+          </div>
+          <div className="px-4 sm:px-10 py-12 lg:py-16 bg-bg-subtle">
+            <div className="mx-auto max-w-[860px]">
+              <Specimen />
+            </div>
           </div>
         </div>
       </section>
