@@ -20,6 +20,7 @@ const anthropic = lazy(() => new Anthropic({ maxRetries: 0 }));
 const openai = lazy(() => new OpenAI({ maxRetries: 0 }));
 const gemini = lazy(() => new GoogleGenAI({ apiKey: process.env.GEMINI_CHECK_API_KEY ?? process.env.GOOGLE_GENERATIVE_AI_API_KEY, apiVersion: 'v1beta' }));
 
+export const usage = { input: 0 };
 const fail = (status, message) => ({ ok: false, error: message, retry: status === 429 || status === 529 || (status >= 500 && status < 600) || status === undefined });
 
 export const PROVIDERS = {
@@ -69,12 +70,13 @@ export const PROVIDERS = {
     convert: async (raw) => new OpenAIProvider().wrapTool(await sdkTool(raw)).function.parameters,
     async send(items) {
       try {
-        await openai().chat.completions.create({
+        const r = await openai().chat.completions.create({
           model: process.env.OPENAI_CHECK_MODEL ?? 'gpt-5.4-nano',
-          max_completion_tokens: 1,
+          max_completion_tokens: 16,
           messages: [{ role: 'user', content: 'ok' }],
           tools: items.map((x) => ({ type: 'function', function: { name: x.name, parameters: x.schema } })),
         });
+        usage.input += r.usage?.prompt_tokens ?? 0;
         return { ok: true };
       } catch (e) {
         if (/no credits|insufficient_quota|billing/i.test(String(e.message))) throw new Error(`OpenAI account has no credits: ${String(e.message).slice(0, 120)}`);

@@ -9,7 +9,7 @@ import { tools } from './catalog.mjs';
 import { hash } from './convert.mjs';
 import { PROVIDERS } from './providers.mjs';
 
-const NAME_RULES = { gemini: /^[A-Za-z_][A-Za-z0-9_.:-]{0,127}$/, anthropic: /^[A-Za-z0-9_-]{1,128}$/, openai: /^[A-Za-z0-9_-]{1,64}$/ };
+const NAME_RULES = { gemini: /^[A-Za-z_][A-Za-z0-9_.:-]{0,127}$/, anthropic: /^[A-Za-z0-9_-]{1,128}$/, openai: /^[A-Za-z0-9_-]{1,128}$/ };
 
 // Collapse an error message into a cause: drop paths, request ids and quoted values.
 const causeOf = (e) =>
@@ -33,7 +33,10 @@ for (const name of process.argv.slice(2)) {
 
   const tally = { tools: 0, ok: 0, sdkThrows: 0, rejected: 0, badName: 0, unchecked: 0 };
   const causes = new Map(); // cause -> { tools, toolkits:Set, example }
+  const toolkits = new Map(); // slug -> { name, tools, failing }
+  const failingTools = []; // [slug, toolkit, cause]
   const add = (cause, t) => {
+    failingTools.push([t.slug, t.toolkit?.slug, cause]);
     const c = causes.get(cause) ?? { tools: 0, toolkits: new Set(), example: t.slug };
     c.tools++;
     c.toolkits.add(t.toolkit?.slug);
@@ -42,6 +45,10 @@ for (const name of process.argv.slice(2)) {
 
   for await (const t of tools()) {
     tally.tools++;
+    const tk = toolkits.get(t.toolkit?.slug) ?? { name: t.toolkit?.name ?? t.toolkit?.slug, tools: 0, failing: 0 };
+    tk.tools++;
+    toolkits.set(t.toolkit?.slug, tk);
+    const before = failingTools.length;
     let failed = false;
     if (!NAME_RULES[name].test(t.slug)) {
       tally.badName++;
@@ -54,6 +61,7 @@ for (const name of process.argv.slice(2)) {
     } catch (e) {
       tally.sdkThrows++;
       add(`SDK throws: ${e.name}: ${causeOf(String(e.message)).slice(0, 90)}`, t);
+      tk.failing++;
       continue;
     }
     const r = results.get(hash(schema));
@@ -64,6 +72,7 @@ for (const name of process.argv.slice(2)) {
       failed = true;
     }
     if (!failed && r) tally.ok++;
+    if (failingTools.length > before) tk.failing++;
   }
 
   const out = {
@@ -74,6 +83,9 @@ for (const name of process.argv.slice(2)) {
     causes: [...causes.entries()]
       .sort((a, b) => b[1].tools - a[1].tools)
       .map(([cause, c]) => ({ cause, tools: c.tools, toolkits: c.toolkits.size, example: c.example })),
+    toolkits: [...toolkits.entries()].filter(([, v]) => v.failing).map(([slug, v]) => ({ slug, ...v })).sort((a, b) => b.failing - a.failing),
+    totalToolkits: toolkits.size,
+    failingTools,
   };
   fs.writeFileSync(`data/report-${name}.json`, JSON.stringify(out, null, 2));
   const pct = (n) => ((n / tally.tools) * 100).toFixed(2) + '%';

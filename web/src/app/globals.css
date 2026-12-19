@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+/* Tokens from straw (github.com/Jeremyliu-621/straw), trimmed to what this site uses. */
+:root {
+  --bg: #fdfcfc;
+  --bg-subtle: #fafafa;
+  --bg-strong: #f0efed;
+  --border: #e7e5e4;
+  --border-strong: #d6d3d1;
+  --text: #0c0a09;
+  --text-body: #4e4e4e;
+  --text-muted: #777169;
+  --text-faint: #a8a29e;
+  --peach: #f7d4d0;
+  --tint-peach: #fcebe9;
+  --tint-lavender: #ece9fb;
+  --tint-blue: #e6eaf3;
+  --tint-sage: #e3eae4;
+  --radius: 2.5px;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-subtle: var(--bg-subtle);
+  --color-bg-strong: var(--bg-strong);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-ink: var(--text);
+  --color-body: var(--text-body);
+  --color-muted: var(--text-muted);
+  --color-faint: var(--text-faint);
+  --color-peach: var(--peach);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2 { font-weight: 300; letter-spacing: -0.03em; line-height: 1.05; }
+h3 { font-weight: 400; letter-spacing: -0.02em; line-height: 1.2; }
+
+.num { font-variant-numeric: tabular-nums; }

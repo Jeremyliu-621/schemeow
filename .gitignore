@@ -8,3 +8,7 @@ scratch
 data/*.jsonl
 !data/sdk-throws.jsonl
 data/*.log
+web/node_modules
+web/.next
+web/out
+web/next-env.d.ts

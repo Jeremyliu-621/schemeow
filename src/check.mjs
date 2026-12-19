@@ -10,7 +10,7 @@
 import fs from 'node:fs';
 import { tools } from './catalog.mjs';
 import { hash } from './convert.mjs';
-import { PROVIDERS } from './providers.mjs';
+import { PROVIDERS, usage } from './providers.mjs';
 
 const name = process.argv[2];
 const p = PROVIDERS[name];
@@ -85,4 +85,4 @@ for await (const raw of tools()) {
 await flush(true);
 out.end();
 throwsOut.end();
-console.log(`done: ${checked} checked this run, ${rejected} rejected, ${requests} requests, ${((Date.now() - started) / 60000).toFixed(1)} min`);
+console.log(`done: ${checked} checked this run, ${rejected} rejected, ${requests} requests, ${usage.input} input tokens (passing requests), ${((Date.now() - started) / 60000).toFixed(1)} min`);

@@ -1,0 +1,24 @@
+{
+  "name": "tool-conformance-web",
+  "private": true,
+  "scripts": {
+    "sync": "node scripts/sync.mjs",
+    "dev": "next dev -p 3470",
+    "build": "next build",
+    "start": "next start -p 3470"
+  },
+  "dependencies": {
+    "geist": "^1.7.0",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.3",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5"
+  }
+}
