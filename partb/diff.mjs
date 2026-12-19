@@ -71,7 +71,8 @@ export function diffPair(toolkit, tool, op, { faithful = false } = {}) {
   if (op.method === 'DELETE' && !tags.has('destructiveHint') && !tags.has('readOnlyHint')) add('delete_not_destructive', { tool_value: [...tags].filter((t) => /Hint$/.test(t)).join(', ') || 'no hints', vendor_value: `DELETE ${op.path}` });
   if (op.method === 'GET' && tags.has('destructiveHint')) add('destructive_but_reads', { tool_value: 'destructiveHint', vendor_value: `GET ${op.path}` });
 
-  if (op.deprecated) add('deprecated_endpoint', { vendor_value: 'deprecated: true' });
+  // A tool Composio already marks deprecated is fine.
+  if (op.deprecated && !tool.is_deprecated && tool.deprecated !== true) add('deprecated_endpoint', { vendor_value: 'deprecated: true' });
 
   for (const [tp, vp] of map) {
     const t = props[tp] ?? {};
