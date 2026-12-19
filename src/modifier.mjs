@@ -1,6 +1,6 @@
 // One line for developers: heal tools as Composio's SDK loads them.
 //
-//   import { healSchema } from 'tool-conformance/modifier'
+//   import { healSchema } from 'schemeow/modifier'
 //   const tools = await composio.tools.get(userId, { toolkits: ['exa'] }, { modifySchema: healSchema })
 //
 // Without it, one bad regex in one Exa tool makes tools.get throw for the whole toolkit.

@@ -108,7 +108,7 @@ function Chrome({ title, children }: { title: string; children: React.ReactNode 
 const typed = (s: string, t: number, from: number, cps = 45) => s.slice(0, Math.max(0, Math.floor(((t - from) / 1000) * cps)));
 
 function AppPanel({ t }: { t: number }) {
-  const code = `import { healSchema } from 'tool-conformance/modifier'\n\nconst tools = await composio.tools.get(userId, { toolkits: ['exa'] }, { modifySchema: healSchema })`;
+  const code = `import { healSchema } from 'schemeow/modifier'\n\nconst tools = await composio.tools.get(userId, { toolkits: ['exa'] }, { modifySchema: healSchema })`;
   const shown = typed(code, t, 300, 60);
   const done = shown.length === code.length;
   return (
@@ -143,11 +143,11 @@ const CI: [string, string][] = [
   ['✗ EXA_DELETE_WEBSET', 'text-bad'],
   ['  … 9 more', 'text-faint'],
   ['', ''],
-  ['65 tools checked against openai, anthropic, gemini: 15 broken  (run: tool-conformance heal exa)', 'text-ink font-medium'],
+  ['65 tools checked against openai, anthropic, gemini: 15 broken  (run: schemeow heal exa)', 'text-ink font-medium'],
 ];
 
 function CiPanel({ t }: { t: number }) {
-  const cmd = '$ npx github:Jeremyliu-621/tool-conformance check exa';
+  const cmd = '$ npx github:Jeremyliu-621/schemeow check exa';
   const shown = typed(cmd, t, 200, 40);
   const start = 200 + (cmd.length / 40) * 1000 + 500;
   const lines = Math.max(0, Math.floor((t - start) / 260));
@@ -184,7 +184,7 @@ function AgentPanel({ t }: { t: number }) {
     { at: 7000, el: <Bubble who="agent">{`${m.broken} of the ${m.checked} Exa tools crash Composio’s SDK as shipped. All ${m.healed} have fixed versions, so I’ll load those and carry on.`}</Bubble> },
   ];
   return (
-    <Chrome title="Agent session · MCP server: tool-conformance">
+    <Chrome title="Agent session · MCP server: schemeow">
       <div className="space-y-2.5">
         {steps.map((s, i) => (
           <div key={i} className={`transition-all duration-500 ${t >= s.at ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-1 h-0 overflow-hidden'}`}>

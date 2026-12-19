@@ -1,6 +1,6 @@
 // MCP server: lets any agent ask "will this Composio tool work with my model?" and get a fixed
 // definition back. Same library as the CLI.
-//   tool-conformance mcp     (stdio)
+//   schemeow mcp     (stdio)
 //
 // Tools:
 //   check_tools   which tools a provider will refuse, and why
@@ -12,7 +12,7 @@ import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { z } from 'zod';
 import { PROVIDER_IDS, checkTool, drift, healTool, loadTools } from './lib.mjs';
 
-const server = new McpServer({ name: 'tool-conformance', version: '0.2.0' });
+const server = new McpServer({ name: 'schemeow', version: '0.2.0' });
 
 const target = {
   toolkit: z.string().optional().describe('Composio toolkit slug, lowercase, e.g. "github". Checks every tool in it.'),

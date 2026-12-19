@@ -1,7 +1,7 @@
 // The self-healing loop: re-check toolkits, notice what newly broke, heal it, and tell someone only
 // when it matters.
 //
-//   tool-conformance watch exa github slack [--notify] [--send]
+//   schemeow watch exa github slack [--notify] [--send]
 //
 // State lives in data/watch/state.json. Each run compares with the last one:
 //   - a tool that broke since last run is an event;

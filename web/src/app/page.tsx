@@ -43,7 +43,7 @@ export default function Landing() {
             <a href="#use" className="hover:text-ink">Use it</a>
             <a href="#drift" className="hover:text-ink">API drift</a>
             <a href="#upstream" className="hover:text-ink">Upstream fix</a>
-            <a href="https://github.com/Jeremyliu-621/tool-conformance" className="hover:text-ink">GitHub</a>
+            <a href="https://github.com/Jeremyliu-621/schemeow" className="hover:text-ink">GitHub</a>
           </div>
           <Link href="/dashboard" className="text-[14px] font-medium px-5 py-1.5 rounded-[var(--radius)] bg-peach border border-ink hover:bg-[#f2c4bf]">
             Open the dashboard
@@ -86,7 +86,7 @@ export default function Landing() {
                 <span className="w-2.5 h-2.5 rounded-full bg-line-strong" />
                 <span className="w-2.5 h-2.5 rounded-full bg-line-strong" />
               </span>
-              <span className="mx-auto text-[12px] text-muted font-mono px-3 py-0.5 rounded-[var(--radius)] bg-panel">tool-conformance.vercel.app/dashboard</span>
+              <span className="mx-auto text-[12px] text-muted font-mono px-3 py-0.5 rounded-[var(--radius)] bg-panel">schemeow.vercel.app/dashboard</span>
             </div>
             <div className="flex h-[720px] overflow-hidden">
               <aside className="hidden lg:block w-[220px] shrink-0 bg-bg-subtle border-r border-line" aria-hidden>

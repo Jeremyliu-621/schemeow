@@ -1,12 +1,12 @@
 #!/usr/bin/env node
-// tool-conformance: check Composio tools against OpenAI, Anthropic and Gemini, heal the broken ones,
+// schemeow: check Composio tools against OpenAI, Anthropic and Gemini, heal the broken ones,
 // and look up where a tool disagrees with the vendor's own API.
 //
-//   tool-conformance check <toolkit | TOOL_SLUG...> [--provider openai] [--live] [--json]
-//   tool-conformance heal  <toolkit | TOOL_SLUG...> [--out healed.json] [--json]
-//   tool-conformance drift <toolkit | TOOL_SLUG> [--json]
-//   tool-conformance watch <toolkit...> [--notify] [--send]
-//   tool-conformance mcp                         start the MCP server on stdio
+//   schemeow check <toolkit | TOOL_SLUG...> [--provider openai] [--live] [--json]
+//   schemeow heal  <toolkit | TOOL_SLUG...> [--out healed.json] [--json]
+//   schemeow drift <toolkit | TOOL_SLUG> [--json]
+//   schemeow watch <toolkit...> [--notify] [--send]
+//   schemeow mcp                         start the MCP server on stdio
 //
 // Exit code 1 when `check` finds a broken tool, so it can gate CI.
 
@@ -23,7 +23,7 @@ const providers = opt('--provider') ? opt('--provider').split(',') : PROVIDER_ID
 
 const c = process.stdout.isTTY && !json ? { red: (s) => `\x1b[31m${s}\x1b[0m`, green: (s) => `\x1b[32m${s}\x1b[0m`, dim: (s) => `\x1b[2m${s}\x1b[0m`, bold: (s) => `\x1b[1m${s}\x1b[0m` } : { red: String, green: String, dim: String, bold: String };
 
-const HELP = `tool-conformance: do Composio's tools work with the AI you give them to?
+const HELP = `schemeow: do Composio's tools work with the AI you give them to?
 
   check <toolkit | TOOL_SLUG...>   find tools that OpenAI, Anthropic or Gemini will refuse
       --provider openai,anthropic   only these providers (default: all three)
@@ -69,7 +69,7 @@ async function main() {
         console.log(`${c.red('✗')} ${c.bold(r.slug)}`);
         for (const p of r.problems) console.log(`    ${c.dim(p.provider.padEnd(9))} ${p.message}`);
       }
-      console.log(`\n${results.length} tools checked against ${providers.join(', ')}: ${bad.length ? c.red(`${bad.length} broken`) : c.green('all fine')}${bad.length ? c.dim(`  (run: tool-conformance heal ${targets.join(' ')})`) : ''}`);
+      console.log(`\n${results.length} tools checked against ${providers.join(', ')}: ${bad.length ? c.red(`${bad.length} broken`) : c.green('all fine')}${bad.length ? c.dim(`  (run: schemeow heal ${targets.join(' ')})`) : ''}`);
     }
     process.exitCode = bad.length ? 1 : 0;
     return;

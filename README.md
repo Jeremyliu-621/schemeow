@@ -1,12 +1,12 @@
 # schemeow =^.^=
 
-*Composio tools, checked and fixed.* (The repo and CLI are still called `tool-conformance`.)
+*Composio tools, checked and fixed.*
 
 Do Composio's tools actually work with the AI you hand them to?
 
 I took every tool in [Composio](https://composio.dev)'s catalog (147,724 tools from 2,586 apps), loaded each one through Composio's own SDK exactly as a developer would, and sent the result to OpenAI and Anthropic to see whether they accept it.
 
-**Dashboard: https://tool-conformance.vercel.app**
+**Dashboard: https://schemeow.vercel.app**
 
 ## Results
 
@@ -72,10 +72,10 @@ The 12 that are left: 3 tools too large for any model, 5 Klaviyo flow tools the 
 ## Use it
 
 ```bash
-npx github:Jeremyliu-621/tool-conformance check exa         # 65 tools checked: 15 broken (exit code 1)
-npx github:Jeremyliu-621/tool-conformance heal exa --out fixed.json
-npx github:Jeremyliu-621/tool-conformance drift GITHUB_SEARCH_REPOSITORIES
-npx github:Jeremyliu-621/tool-conformance watch exa github --notify
+npx github:Jeremyliu-621/schemeow check exa         # 65 tools checked: 15 broken (exit code 1)
+npx github:Jeremyliu-621/schemeow heal exa --out fixed.json
+npx github:Jeremyliu-621/schemeow drift GITHUB_SEARCH_REPOSITORIES
+npx github:Jeremyliu-621/schemeow watch exa github --notify
 ```
 
 With `COMPOSIO_API_KEY` set, tools come from Composio's API. Checks run offline against Composio's own conversion and the providers' rules; add `--live` to also ask the provider APIs.
@@ -83,14 +83,14 @@ With `COMPOSIO_API_KEY` set, tools come from Composio's API. Checks run offline 
 **In an app:** one option on `tools.get`. Without it, `tools.get` throws for all of Exa. With it, all 65 Exa tools load and 15 are healed on the way.
 
 ```js
-import { healSchema } from 'tool-conformance/modifier' // npm i github:Jeremyliu-621/tool-conformance
+import { healSchema } from 'schemeow/modifier' // npm i github:Jeremyliu-621/schemeow
 const tools = await composio.tools.get(userId, { toolkits: ['exa'] }, { modifySchema: healSchema })
 ```
 
-**For agents:** `tool-conformance mcp` is an MCP server with `check_tools`, `heal_tools` and `tool_drift`, so an agent can check the tools it's about to use and get working definitions back.
+**For agents:** `schemeow mcp` is an MCP server with `check_tools`, `heal_tools` and `tool_drift`, so an agent can check the tools it's about to use and get working definitions back.
 
 ```json
-{ "mcpServers": { "tool-conformance": { "command": "npx", "args": ["github:Jeremyliu-621/tool-conformance", "mcp"], "env": { "COMPOSIO_API_KEY": "..." } } } }
+{ "mcpServers": { "schemeow": { "command": "npx", "args": ["github:Jeremyliu-621/schemeow", "mcp"], "env": { "COMPOSIO_API_KEY": "..." } } } }
 ```
 
 **Watching:** `watch` re-checks toolkits, heals what newly broke, saves the healed definitions, and raises an alert only when it matters: a tool it can't heal, or a toolkit that `tools.get` would refuse to load. Alerts go to the console and `data/watch/alerts.jsonl`. With `--notify` they also go to `WATCH_WEBHOOK_URL`, but only when you add `--send`; without it this is a dry run.
@@ -99,7 +99,7 @@ const tools = await composio.tools.get(userId, { toolkits: ['exa'] }, { modifySc
 
 Part A checks whether the AI accepts a tool. Part B checks whether the tool still matches the API it calls. Vendors change their APIs, and a tool written last year can quietly offer values that no longer work, leave out ones that do, or ask for the wrong OAuth scope.
 
-**Dashboard: https://tool-conformance.vercel.app/dashboard/drift**
+**Dashboard: https://schemeow.vercel.app/dashboard/drift**
 
 I took the tools of 15 apps that publish a machine-readable spec: Gmail, Calendar, Drive, Sheets, Docs, Tasks, YouTube (Google discovery documents), GitHub, Stripe, Box, Jira, Trello, Discord and Twilio (OpenAPI), plus Slack, which is skipped because its spec is archived and dates from 2020. I paired each tool with the endpoint it wraps, then compared the two.
 

@@ -1,5 +1,5 @@
 {
-  "name": "tool-conformance",
+  "name": "schemeow",
   "version": "1.0.0",
   "description": "Check Composio tools against OpenAI, Anthropic and Gemini, heal the broken ones, and compare them with the vendor APIs. CLI, MCP server and SDK modifier.",
   "scripts": {
@@ -22,7 +22,7 @@
     "zod": "^4.6.7"
   },
   "bin": {
-    "tool-conformance": "bin/cli.mjs"
+    "schemeow": "bin/cli.mjs"
   },
   "exports": {
     ".": "./src/lib.mjs",
@@ -35,5 +35,5 @@
     "partb",
     "data/partb/report.json"
   ],
-  "repository": "github:Jeremyliu-621/tool-conformance"
+  "repository": "github:Jeremyliu-621/schemeow"
 }

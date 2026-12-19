@@ -1,5 +1,5 @@
 {
-  "name": "tool-conformance-web",
+  "name": "schemeow-web",
   "private": true,
   "scripts": {
     "sync": "node scripts/sync.mjs",

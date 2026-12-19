@@ -36,22 +36,22 @@ export default function FixPage() {
             <div>
               <p className="text-[14px] font-medium">In an app: one option when loading tools</p>
               <p className="text-[13px] text-muted mb-2">Without it, one bad tool makes all of Exa fail to load. With it, all 65 Exa tools load and 15 are fixed on the way.</p>
-              <Code>{`import { healSchema } from 'tool-conformance/modifier'
+              <Code>{`import { healSchema } from 'schemeow/modifier'
 
 const tools = await composio.tools.get(userId, { toolkits: ['exa'] }, { modifySchema: healSchema })`}</Code>
             </div>
             <div>
               <p className="text-[14px] font-medium">In a terminal or CI</p>
               <p className="text-[13px] text-muted mb-2">`check` fails the build when a tool is broken. `watch` re-checks, fixes what newly broke, and alerts only when it matters.</p>
-              <Code>{`npx github:Jeremyliu-621/tool-conformance check exa
-npx github:Jeremyliu-621/tool-conformance heal exa --out fixed.json
-npx github:Jeremyliu-621/tool-conformance watch exa github --notify`}</Code>
+              <Code>{`npx github:Jeremyliu-621/schemeow check exa
+npx github:Jeremyliu-621/schemeow heal exa --out fixed.json
+npx github:Jeremyliu-621/schemeow watch exa github --notify`}</Code>
             </div>
             <div>
               <p className="text-[14px] font-medium">For agents: an MCP server</p>
               <p className="text-[13px] text-muted mb-2">An agent can check its own tools before using them, and get working versions back.</p>
-              <Code>{`{ "mcpServers": { "tool-conformance": {
-    "command": "npx", "args": ["github:Jeremyliu-621/tool-conformance", "mcp"] } } }`}</Code>
+              <Code>{`{ "mcpServers": { "schemeow": {
+    "command": "npx", "args": ["github:Jeremyliu-621/schemeow", "mcp"] } } }`}</Code>
             </div>
           </div>
         </Panel>
