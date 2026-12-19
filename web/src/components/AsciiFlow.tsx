@@ -8,12 +8,24 @@
 
 import { useEffect, useRef } from 'react';
 
-import { BAD, GOOD, GLITCH, BAD_RGB, GOOD_RGB, hash } from '@/lib/schemaText';
+const BAD =
+  '{"type":"object","anyOf":[{"required":["file"]},{"required":["rawContent"]}],"name":"BEATRA_MCP_BEATRA.ASSETS.UPLOAD","pattern":"^(?!\\.{1,2}$)[A-Za-z0-9._:-]+$","maximum":18446744073709551615,"properties":{"$schema":"http://json-schema.org/draft-07/schema#","id":{"$ref":"#/$defs/Missing"}}}  ';
+const GOOD =
+  '{"type":"object","required":["employeeId","category","fileName"],"name":"BEATRA_MCP_BEATRA_ASSETS_UPLOAD","pattern":"^(?:[A-Za-z0-9_:-][A-Za-z0-9._:-]*)$","maximum":9007199254740991,"properties":{"id":{"type":"string","minLength":1}}}  ';
+const GLITCH = '#%&@*/\\|<>?!~^=+;:';
+
+const BAD_RGB = [205, 86, 72];
+const GOOD_RGB = [46, 120, 70];
 
 // Where the tangled streams sit at the left edge (fraction of height from the middle).
 const STREAMS = [-0.44, -0.3, -0.17, -0.05, 0.08, 0.2, 0.33, 0.45];
 
-export default function AsciiFlow({ className = '', fade = 1, clearCenter = true }: { className?: string; fade?: number; clearCenter?: boolean }) {
+const hash = (a: number, b: number) => {
+  const x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453;
+  return x - Math.floor(x);
+};
+
+export default function AsciiFlow({ className = '' }: { className?: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -84,8 +96,8 @@ export default function AsciiFlow({ className = '', fade = 1, clearCenter = true
           const cx = (c - mid) / (cols * 0.25);
           const cy = v / 0.3;
           const e = cx * cx + cy * cy;
-          const clear = !clearCenter || e >= 1 ? 1 : Math.pow(e, 2.5);
-          const alpha = Math.min(1, inten * clear * (good ? 0.85 : 0.95)) * fade;
+          const clear = e < 1 ? Math.pow(e, 2.5) : 1;
+          const alpha = Math.min(1, inten * clear * (good ? 0.85 : 0.95));
           if (alpha < 0.05) continue;
 
           const off = Math.floor(c - t * speed) + seed;
@@ -120,7 +132,7 @@ export default function AsciiFlow({ className = '', fade = 1, clearCenter = true
       ro.disconnect();
       io.disconnect();
     };
-  }, [fade, clearCenter]);
+  }, []);
 
   return <canvas ref={ref} aria-hidden className={`pointer-events-none ${className}`} />;
 }
