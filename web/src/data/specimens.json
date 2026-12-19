@@ -1,0 +1,446 @@
+[
+ {
+  "slug": "EXA_CANCEL_WEBSET",
+  "app": "Exa",
+  "reason": "sdk",
+  "description": "Cancel all operations on a Webset, stopping searches and enrichments. The Webset is marked idle; this does not delete the Webset.",
+  "before": {
+   "type": "object",
+   "title": "CancelWebsetRequest",
+   "required": [
+    "id"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "title": "Id",
+     "pattern": "^(?!\\.{1,2}$)[A-Za-z0-9._:-]+$",
+     "minLength": 1,
+     "description": "ID or externalId of the Webset to cancel."
+    }
+   }
+  },
+  "after": {
+   "type": "object",
+   "title": "CancelWebsetRequest",
+   "required": [
+    "id"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "title": "Id",
+     "pattern": "^(?:[A-Za-z0-9_:-][A-Za-z0-9._:-]*|\\.[A-Za-z0-9_:-][A-Za-z0-9._:-]*|\\.\\.[A-Za-z0-9._:-]+)$",
+     "minLength": 1,
+     "description": "ID or externalId of the Webset to cancel."
+    }
+   }
+  },
+  "name": "EXA_CANCEL_WEBSET",
+  "fixes": [
+   {
+    "kind": "regex_rewritten",
+    "path": "properties.id",
+    "from": "^(?!\\.{1,2}$)[A-Za-z0-9._:-]+$",
+    "to": "^(?:[A-Za-z0-9_:-][A-Za-z0-9._:-]*|\\.[A-Za-z0-9_:-][A-Za-z0-9._:-]*|\\.\\.[A-Za-z0-9._:-]+)$",
+    "why": "Composio's SDK refuses it: native fallback requires maxLength at most 1000",
+    "exact": true
+   }
+  ],
+  "healed": true,
+  "errors": {
+   "openai": "SDK throws: InvalidPatternError: Invalid pattern regular expression \"…\" at <path>: native fallback requires maxLength at mo",
+   "anthropic": "SDK throws: InvalidPatternError: Invalid pattern regular expression \"…\" at <path>: native fallback requires maxLength at mo"
+  }
+ },
+ {
+  "slug": "BAMBOOHR_UPLOAD_EMPLOYEE_FILE",
+  "app": "BambooHR",
+  "reason": "shape",
+  "description": "Upload a file to a selected category on an employee record.",
+  "before": {
+   "type": "object",
+   "anyOf": [
+    {
+     "type": "object",
+     "required": [
+      "file"
+     ],
+     "additionalProperties": true
+    },
+    {
+     "type": "object",
+     "required": [
+      "rawContent"
+     ],
+     "additionalProperties": true
+    }
+   ],
+   "title": "UploadEmployeeFileRequest",
+   "required": [
+    "employeeId",
+    "category",
+    "fileName"
+   ],
+   "properties": {
+    "file": {
+     "type": "object",
+     "title": "FileUploadable",
+     "required": [
+      "name",
+      "mimetype",
+      "s3key"
+     ],
+     "properties": {
+      "name": {
+       "type": "string",
+       "title": "Name",
+       "examples": [
+        "document.pdf",
+        "image.jpg",
+        "report.docx"
+       ],
+       "description": "The filename that will be used when uploading the file to the destination service"
+      },
+      "s3key": {
+       "type": "string",
+       "title": "S3Key",
+       "examples": [
+        "47563/gmail/GET_ATTACHMENT/response/12345"
+       ],
+       "description": "The S3 key of a publicly accessible file, typically returned from a previous download action that stored the file in S3. This key references an existing file that can be uploaded to another service."
+      },
+      "mimetype": {
+       "type": "string",
+       "title": "Mimetype",
+       "examples": [
+        "application/pdf",
+        "image/jpeg",
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+       ],
+       "description": "The MIME type of the file"
+      }
+     },
+     "description": "File to upload. Files must be smaller than 20 MB.",
+     "file_uploadable": true,
+     "additionalProperties": false
+    },
+    "share": {
+     "enum": [
+      "yes",
+      "no"
+     ],
+     "type": "string",
+     "title": "Share",
+     "default": "no",
+     "description": "Whether to share the uploaded file with the employee."
+    },
+    "category": {
+     "type": "integer",
+     "title": "Category",
+     "examples": [
+      13
+     ],
+     "description": "Employee file category ID returned by the employee files list."
+    },
+    "fileName": {
+     "type": "string",
+     "title": "File Name",
+     "examples": [
+      "resume.pdf"
+     ],
+     "description": "Display name to associate with the uploaded file."
+    },
+    "employeeId": {
+     "type": "string",
+     "title": "Employee Id",
+     "examples": [
+      "123"
+     ],
+     "description": "Internal employee ID. Use 0 for the authenticated employee."
+    },
+    "rawContent": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "string",
+       "format": "binary"
+      }
+     ],
+     "title": "Raw Content",
+     "description": "Inline bytes or UTF-8 text to upload when a staged file is unavailable."
+    },
+    "rawMimetype": {
+     "type": "string",
+     "title": "Raw Mimetype",
+     "description": "MIME type for inline content. Defaults to application/octet-stream."
+    }
+   },
+   "description": "Request model for uploading a file to an employee record."
+  },
+  "after": {
+   "type": "object",
+   "title": "UploadEmployeeFileRequest",
+   "required": [
+    "employeeId",
+    "category",
+    "fileName"
+   ],
+   "properties": {
+    "file": {
+     "type": "object",
+     "title": "FileUploadable",
+     "required": [
+      "name",
+      "mimetype",
+      "s3key"
+     ],
+     "properties": {
+      "name": {
+       "type": "string",
+       "title": "Name",
+       "examples": [
+        "document.pdf",
+        "image.jpg",
+        "report.docx"
+       ],
+       "description": "The filename that will be used when uploading the file to the destination service"
+      },
+      "s3key": {
+       "type": "string",
+       "title": "S3Key",
+       "examples": [
+        "47563/gmail/GET_ATTACHMENT/response/12345"
+       ],
+       "description": "The S3 key of a publicly accessible file, typically returned from a previous download action that stored the file in S3. This key references an existing file that can be uploaded to another service."
+      },
+      "mimetype": {
+       "type": "string",
+       "title": "Mimetype",
+       "examples": [
+        "application/pdf",
+        "image/jpeg",
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+       ],
+       "description": "The MIME type of the file"
+      }
+     },
+     "description": "File to upload. Files must be smaller than 20 MB.",
+     "file_uploadable": true,
+     "additionalProperties": false
+    },
+    "share": {
+     "enum": [
+      "yes",
+      "no"
+     ],
+     "type": "string",
+     "title": "Share",
+     "default": "no",
+     "description": "Whether to share the uploaded file with the employee."
+    },
+    "category": {
+     "type": "integer",
+     "title": "Category",
+     "examples": [
+      13
+     ],
+     "description": "Employee file category ID returned by the employee files list."
+    },
+    "fileName": {
+     "type": "string",
+     "title": "File Name",
+     "examples": [
+      "resume.pdf"
+     ],
+     "description": "Display name to associate with the uploaded file."
+    },
+    "employeeId": {
+     "type": "string",
+     "title": "Employee Id",
+     "examples": [
+      "123"
+     ],
+     "description": "Internal employee ID. Use 0 for the authenticated employee."
+    },
+    "rawContent": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "string",
+       "format": "binary"
+      }
+     ],
+     "title": "Raw Content",
+     "description": "Inline bytes or UTF-8 text to upload when a staged file is unavailable."
+    },
+    "rawMimetype": {
+     "type": "string",
+     "title": "Raw Mimetype",
+     "description": "MIME type for inline content. Defaults to application/octet-stream."
+    }
+   },
+   "description": "Request model for uploading a file to an employee record. Provide at least one of these combinations: option 1: provide file; option 2: provide rawContent."
+  },
+  "name": "BAMBOOHR_UPLOAD_EMPLOYEE_FILE",
+  "fixes": [
+   {
+    "kind": "root_combinator_merged",
+    "path": "",
+    "from": "anyOf of 2",
+    "to": "one object schema",
+    "why": "OpenAI and Anthropic refuse anyOf/oneOf/allOf at the top level",
+    "exact": false
+   }
+  ],
+  "healed": true,
+  "errors": {
+   "openai": "openai rejects: Invalid schema for function '…': schema must have type '…' and not have '…'/'…'/'…'/'…'/'…'/'…' at the top level.",
+   "anthropic": "anthropic rejects: input_schema: input_schema does not support <path>, <path>, or <path> at the top level"
+  }
+ },
+ {
+  "slug": "BEATRA_MCP_BEATRA.ASSETS.UPLOAD",
+  "app": "Beatra",
+  "reason": "name",
+  "description": "Create a short-lived upload grant for an image, audio, or video file. A video can be at most 50 MB (52,428,800 bytes); an image or audio file at most 100 MB (104,857,600 bytes). Follow the returned HTTP PUT instructions; its response returns the artifact_id.",
+  "before": {
+   "type": "object",
+   "title": "AssetUploadInput",
+   "required": [
+    "mime_type",
+    "size_bytes"
+   ],
+   "properties": {
+    "filename": {
+     "anyOf": [
+      {
+       "type": "string",
+       "maxLength": 255,
+       "minLength": 1
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Filename",
+     "default": null
+    },
+    "mime_type": {
+     "enum": [
+      "image/png",
+      "image/jpeg",
+      "image/bmp",
+      "image/webp",
+      "image/gif",
+      "image/tiff",
+      "audio/mpeg",
+      "audio/mp3",
+      "audio/wav",
+      "audio/x-wav",
+      "audio/mp4",
+      "audio/x-m4a",
+      "audio/aac",
+      "audio/flac",
+      "audio/ogg",
+      "audio/webm",
+      "video/mp4",
+      "video/webm",
+      "video/quicktime",
+      "image/jpg",
+      "image/tif"
+     ],
+     "type": "string",
+     "title": "Mime Type",
+     "description": "Exact media MIME type. Published aliases are accepted and normalized to their canonical MIME in the grant and artifact."
+    },
+    "size_bytes": {
+     "type": "integer",
+     "title": "Size Bytes",
+     "maximum": 104857600,
+     "minimum": 1,
+     "description": "Exact local file byte length; the upload must match it. A video can be at most 52,428,800 bytes (50 MB); an image or audio file at most 104,857,600 bytes (100 MB)."
+    }
+   }
+  },
+  "after": {
+   "type": "object",
+   "title": "AssetUploadInput",
+   "required": [
+    "mime_type",
+    "size_bytes"
+   ],
+   "properties": {
+    "filename": {
+     "anyOf": [
+      {
+       "type": "string",
+       "maxLength": 255,
+       "minLength": 1
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Filename",
+     "default": null
+    },
+    "mime_type": {
+     "enum": [
+      "image/png",
+      "image/jpeg",
+      "image/bmp",
+      "image/webp",
+      "image/gif",
+      "image/tiff",
+      "audio/mpeg",
+      "audio/mp3",
+      "audio/wav",
+      "audio/x-wav",
+      "audio/mp4",
+      "audio/x-m4a",
+      "audio/aac",
+      "audio/flac",
+      "audio/ogg",
+      "audio/webm",
+      "video/mp4",
+      "video/webm",
+      "video/quicktime",
+      "image/jpg",
+      "image/tif"
+     ],
+     "type": "string",
+     "title": "Mime Type",
+     "description": "Exact media MIME type. Published aliases are accepted and normalized to their canonical MIME in the grant and artifact."
+    },
+    "size_bytes": {
+     "type": "integer",
+     "title": "Size Bytes",
+     "maximum": 104857600,
+     "minimum": 1,
+     "description": "Exact local file byte length; the upload must match it. A video can be at most 52,428,800 bytes (50 MB); an image or audio file at most 104,857,600 bytes (100 MB)."
+    }
+   }
+  },
+  "name": "BEATRA_MCP_BEATRA_ASSETS_UPLOAD",
+  "fixes": [
+   {
+    "kind": "name_made_safe",
+    "path": "",
+    "from": "BEATRA_MCP_BEATRA.ASSETS.UPLOAD",
+    "to": "BEATRA_MCP_BEATRA_ASSETS_UPLOAD",
+    "why": "OpenAI and Anthropic allow only letters, digits, _ and - in function names",
+    "exact": true
+   }
+  ],
+  "healed": true,
+  "errors": {
+   "openai": "name rejected (openai function name rule)",
+   "anthropic": "name rejected (anthropic function name rule)"
+  }
+ }
+]

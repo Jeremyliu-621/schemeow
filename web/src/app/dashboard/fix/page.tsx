@@ -1,86 +1,70 @@
-import heal from '@/data/heal.json';
-import { fmt } from '@/lib/results';
-import { KpiTile, Row, RowGroup, Section } from '@/components/ui';
-
-const pctOf = (a: number, b: number) => `${((a / b) * 100).toFixed(1)}%`;
-
-function Code({ children }: { children: string }) {
-  return <pre className="mt-2 rounded-[var(--radius)] border border-line bg-bg-subtle px-4 py-3 text-[12.5px] leading-relaxed font-mono overflow-x-auto">{children}</pre>;
-}
+import { fmt, healStats as heal } from '@/lib/results';
+import { Code, Flow, Lead, Meter, Panel } from '@/components/ui';
 
 export default function FixPage() {
   return (
-    <div className="space-y-10">
-      <div className="max-w-[72ch]">
-        <p className="text-[15px] text-body leading-relaxed">
-          Finding broken tools is half the job. The healer rewrites each broken tool so Composio’s SDK loads it and the AI accepts it, and lists every
-          change. Exact fixes accept the same arguments as before. Looser ones move a rule the AI can’t take, like a regex or a combination of
-          arguments, into the description, where the model still reads it and the vendor’s API still enforces it.
-        </p>
-      </div>
+    <div className="space-y-6">
+      <Lead>
+        The fixer rewrites each broken tool so Composio’s SDK loads it and the AI accepts it. Most fixes are exact. The rest move a rule the AI can’t take into
+        the tool’s description, where the model still reads it.
+      </Lead>
 
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <KpiTile label="Broken before" value={fmt(heal.before)} note="tools that failed with ChatGPT in Part A" />
-        <KpiTile label="Accepted after healing" value={fmt(heal.fixed)} tone="#3f7d4e" note={`${pctOf(heal.fixed, heal.before)}, checked live against OpenAI`} />
-        <KpiTile label="Exact fixes only" value={fmt(heal.exact)} note="no argument accepted before is refused now, or vice versa" />
-        <KpiTile label="Still broken" value={fmt(heal.before - heal.fixed)} note="too big for any model, or too deep for the SDK" />
-      </div>
+      <Flow
+        steps={[
+          { value: fmt(heal.before), label: 'broken with ChatGPT', tone: 'bad' },
+          { value: fmt(heal.fixed), label: 'accepted after fixing', sub: `${((heal.fixed / heal.before) * 100).toFixed(1)}%, checked live with OpenAI`, tone: 'good' },
+          { value: fmt(heal.exact), label: 'exact fixes', sub: 'accept exactly the same arguments as before' },
+          { value: fmt(heal.before - heal.fixed), label: 'still broken', sub: 'listed at the bottom' },
+        ]}
+      />
 
-      <Section label="By reason">
-        <RowGroup>
+      <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] gap-4 items-start">
+        <Panel title="Fixed, by reason" flush>
           {heal.causes.map((c) => (
-            <Row key={c.reason} className="grid grid-cols-[1fr_160px_90px] gap-3 items-center">
-              <span className="text-[14px]">{c.reason}</span>
-              <span className="h-1.5 rounded-full bg-bg-strong overflow-hidden">
-                <span className="block h-full bg-[#5f9b6e]" style={{ width: `${(c.fixed / c.tools) * 100}%` }} />
+            <div key={c.reason} className="grid grid-cols-[minmax(0,1fr)_100px_100px] gap-3 items-center px-5 py-2.5 border-b border-line last:border-b-0">
+              <span className="text-[13.5px]">{c.reason}</span>
+              <Meter value={c.fixed} max={c.tools} color={c.fixed === c.tools ? 'var(--good)' : c.fixed ? '#7fb592' : 'var(--bad)'} />
+              <span className="text-[13px] num text-right">
+                {fmt(c.fixed)} <span className="text-muted">/ {fmt(c.tools)}</span>
               </span>
-              <span className="text-[14px] num text-right">
-                {fmt(c.fixed)} / {fmt(c.tools)}
-              </span>
-            </Row>
+            </div>
           ))}
-        </RowGroup>
-      </Section>
+        </Panel>
 
-      <Section label="Use it">
-        <RowGroup>
-          <Row>
-            <p className="text-[14px] font-medium">In your app: one option on tools.get</p>
-            <p className="text-[13px] text-muted">Without it, one bad regex makes Exa’s whole toolkit throw. With it, all 65 Exa tools load and 15 are healed on the way.</p>
-            <Code>{`import { healSchema } from 'tool-conformance/modifier'   // npm i github:Jeremyliu-621/tool-conformance
+        <Panel title="Use it" note="Three ways in, depending on who is fixing the tools.">
+          <div className="space-y-5">
+            <div>
+              <p className="text-[14px] font-medium">In an app: one option when loading tools</p>
+              <p className="text-[13px] text-muted mb-2">Without it, one bad tool makes all of Exa fail to load. With it, all 65 Exa tools load and 15 are fixed on the way.</p>
+              <Code>{`import { healSchema } from 'tool-conformance/modifier'
 
 const tools = await composio.tools.get(userId, { toolkits: ['exa'] }, { modifySchema: healSchema })`}</Code>
-          </Row>
-          <Row>
-            <p className="text-[14px] font-medium">In a terminal or CI</p>
-            <p className="text-[13px] text-muted">`check` exits 1 when a tool is broken, so it can gate a deploy. `watch` re-checks, heals what newly broke, and alerts only when it matters.</p>
-            <Code>{`npx github:Jeremyliu-621/tool-conformance check exa     # 65 tools checked: 15 broken
+            </div>
+            <div>
+              <p className="text-[14px] font-medium">In a terminal or CI</p>
+              <p className="text-[13px] text-muted mb-2">`check` fails the build when a tool is broken. `watch` re-checks, fixes what newly broke, and alerts only when it matters.</p>
+              <Code>{`npx github:Jeremyliu-621/tool-conformance check exa
 npx github:Jeremyliu-621/tool-conformance heal exa --out fixed.json
-npx github:Jeremyliu-621/tool-conformance drift GITHUB_SEARCH_REPOSITORIES
 npx github:Jeremyliu-621/tool-conformance watch exa github --notify`}</Code>
-          </Row>
-          <Row>
-            <p className="text-[14px] font-medium">For agents: an MCP server</p>
-            <p className="text-[13px] text-muted">Three tools: check_tools, heal_tools and tool_drift. An agent can check its own tools before it uses them, and get working definitions back.</p>
-            <Code>{`{
-  "mcpServers": {
-    "tool-conformance": { "command": "npx", "args": ["github:Jeremyliu-621/tool-conformance", "mcp"], "env": { "COMPOSIO_API_KEY": "…" } }
-  }
-}`}</Code>
-          </Row>
-        </RowGroup>
-      </Section>
+            </div>
+            <div>
+              <p className="text-[14px] font-medium">For agents: an MCP server</p>
+              <p className="text-[13px] text-muted mb-2">An agent can check its own tools before using them, and get working versions back.</p>
+              <Code>{`{ "mcpServers": { "tool-conformance": {
+    "command": "npx", "args": ["github:Jeremyliu-621/tool-conformance", "mcp"] } } }`}</Code>
+            </div>
+          </div>
+        </Panel>
+      </div>
 
-      <Section label="Still broken" count={heal.still.length}>
-        <RowGroup>
-          {heal.still.map(([slug, err]) => (
-            <Row key={slug} className="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] gap-x-4 gap-y-1">
-              <span className="font-mono text-[13px] break-all">{slug}</span>
-              <span className="text-[12.5px] text-muted break-words">{String(err).slice(0, 140)}</span>
-            </Row>
-          ))}
-        </RowGroup>
-      </Section>
+      <Panel title="Still broken" note={`${heal.still.length} tools the fixer can’t repair, and why`} flush>
+        {heal.still.map(([slug, err]) => (
+          <div key={slug} className="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] gap-x-4 gap-y-1 px-5 py-2.5 border-b border-line last:border-b-0">
+            <span className="font-mono text-[12.5px] break-all">{slug}</span>
+            <span className="text-[12.5px] text-muted break-words">{String(err).slice(0, 140)}</span>
+          </div>
+        ))}
+      </Panel>
     </div>
   );
 }

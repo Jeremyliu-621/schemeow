@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
-/* Tokens from straw (github.com/Jeremyliu-621/straw), trimmed to what this site uses. */
+/* Tokens from straw (github.com/Jeremyliu-621/straw), trimmed to what this site uses.
+   The second block names the roles the pages use (paper, panel, bad, good...) in straw's colours. */
 :root {
   --bg: #fdfcfc;
   --bg-subtle: #fafafa;
@@ -17,19 +18,48 @@
   --tint-blue: #e6eaf3;
   --tint-sage: #e3eae4;
   --radius: 2.5px;
+
+  --paper: #ffffff;
+  --panel: var(--bg-subtle);
+  --panel-strong: var(--bg-strong);
+  --line: var(--border);
+  --line-strong: var(--border-strong);
+  --ink: var(--text);
+  --body: var(--text-body);
+  --muted: var(--text-muted);
+  --faint: var(--text-faint);
+  --bad: #b4483d;
+  --bad-tint: var(--tint-peach);
+  --bad-line: #f2c9c3;
+  --good: #3f7d4e;
+  --good-tint: var(--tint-sage);
+  --good-line: #c7d8ca;
+  --warn: #8a6420;
+  --warn-tint: #f6ecd9;
 }
 
 @theme inline {
   --color-bg: var(--bg);
   --color-bg-subtle: var(--bg-subtle);
   --color-bg-strong: var(--bg-strong);
-  --color-line: var(--border);
-  --color-line-strong: var(--border-strong);
-  --color-ink: var(--text);
-  --color-body: var(--text-body);
-  --color-muted: var(--text-muted);
-  --color-faint: var(--text-faint);
   --color-peach: var(--peach);
+  --color-paper: var(--paper);
+  --color-panel: var(--panel);
+  --color-panel-strong: var(--panel-strong);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-body: var(--body);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-bad: var(--bad);
+  --color-bad-tint: var(--bad-tint);
+  --color-bad-line: var(--bad-line);
+  --color-good: var(--good);
+  --color-good-tint: var(--good-tint);
+  --color-good-line: var(--good-line);
+  --color-warn: var(--warn);
+  --color-warn-tint: var(--warn-tint);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -47,11 +77,15 @@ h3 { font-weight: 400; letter-spacing: -0.02em; line-height: 1.2; }
 
 .num { font-variant-numeric: tabular-nums; }
 
-:root {
-  --bg-card: #ffffff;
-  --success: #16a34a;
-  --coral: #e87a6f;
-}
-@theme inline {
-  --color-card: var(--bg-card);
+/* straw's small section label */
+.label { font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; line-height: 1.4; color: var(--text-muted); }
+
+/* straw's primary button: peach with an ink border */
+.btn { display: inline-block; padding: 0.625rem 1.25rem; border-radius: var(--radius); font-size: 14px; font-weight: 500; background: var(--peach); color: var(--text); border: 1px solid var(--text); transition: background-color .15s; }
+.btn:hover { background: #f2c4bf; }
+.btn-quiet { display: inline-block; padding: 0.625rem 1.25rem; border-radius: var(--radius); font-size: 14px; font-weight: 500; background: var(--paper); border: 1px solid var(--border-strong); }
+.btn-quiet:hover { border-color: var(--text); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }

@@ -1,4 +1,5 @@
 import raw from '@/data/results.json';
+import heal from '@/data/heal.json';
 
 export type ProviderId = 'openai' | 'anthropic' | 'gemini';
 export type Bucket = 'sdk' | 'shape' | 'name';
@@ -69,3 +70,33 @@ export const REASONS: { bucket: Bucket; title: string; body: string; example: st
 ];
 
 export const bucketColor = (b: Bucket) => BUCKETS.find((x) => x.id === b)!.color;
+
+/** Tools the healer could not fix (checked live against OpenAI). Everything else that breaks has a working fix. */
+export const stillBroken = new Set(heal.still.map((s) => s[0] as string));
+export const healStats = heal;
+
+/** One entry per broken tool, with every AI it fails on. */
+export type BrokenTool = { slug: string; toolkit: string; fixed: boolean; fails: { provider: ProviderId; bucket: Bucket; reason: string }[] };
+export const BROKEN: BrokenTool[] = (() => {
+  const m = new Map<string, BrokenTool>();
+  for (const [slug, toolkit, provider, bucket, reason] of results.tools) {
+    const t = m.get(slug) ?? { slug, toolkit, fixed: !stillBroken.has(slug), fails: [] };
+    t.fails.push({ provider, bucket, reason });
+    m.set(slug, t);
+  }
+  return [...m.values()].sort((a, b) => a.slug.localeCompare(b.slug));
+})();
+
+/** Per app: how many tools break anywhere, and how many of those the healer fixes. */
+export const APP_HEALTH = (() => {
+  const m: Record<string, { broken: number; fixed: number; sdk: boolean }> = {};
+  for (const t of BROKEN) {
+    const a = (m[t.toolkit] ??= { broken: 0, fixed: 0, sdk: false });
+    a.broken++;
+    if (t.fixed) a.fixed++;
+    if (t.fails.some((f) => f.bucket === 'sdk')) a.sdk = true;
+  }
+  return m;
+})();
+
+export const GEMINI_NOTE = 'Not finished: the run stopped when the API credit ran out.';
