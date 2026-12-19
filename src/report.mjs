@@ -83,7 +83,7 @@ for (const name of process.argv.slice(2)) {
     causes: [...causes.entries()]
       .sort((a, b) => b[1].tools - a[1].tools)
       .map(([cause, c]) => ({ cause, tools: c.tools, toolkits: c.toolkits.size, example: c.example })),
-    toolkits: [...toolkits.entries()].filter(([, v]) => v.failing).map(([slug, v]) => ({ slug, ...v })).sort((a, b) => b.failing - a.failing),
+    toolkits: [...toolkits.entries()].map(([slug, v]) => ({ slug, ...v })).sort((a, b) => b.failing - a.failing),
     totalToolkits: toolkits.size,
     failingTools,
   };
