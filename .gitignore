@@ -2,3 +2,6 @@ node_modules
 .env*
 !.env.example
 data/raw
+data/gemini.jsonl
+data/gemini-run.log
+scratch
