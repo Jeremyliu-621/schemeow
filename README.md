@@ -1,11 +1,6 @@
 # schemeow
 
-```
-　 ／l、
-（ﾟ､ ｡ ７
-　l、 ~ヽ
-　じしf_, )ノ
-```
+<img src="web/public/cat-meow.png" alt="schemeow cat" width="150">
 
 *Composio tools, checked and fixed.*
 
