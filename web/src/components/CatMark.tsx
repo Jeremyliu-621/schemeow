@@ -1,27 +1,8 @@
-// The schemeow logo: a kaomoji cat. Lines are left-aligned so small font-width differences
-// between systems don't break it. Japanese-capable monospace fonts first, for the classic look.
+/* eslint-disable @next/next/no-img-element */
+// The schemeow logo: the kaomoji cat, cut from the original picture.
+// `head` is just the ear and face, for small sizes; the full cat is for big moments.
 
-export const CAT = ['\u3000 ／l、', '（ﾟ､ ｡ ７', '\u3000l、 ~ヽ', '\u3000じしf_, )ノ'];
-
-export const CAT_FONT = `'MS Gothic','Osaka-Mono','Noto Sans Mono CJK JP','Hiragino Kaku Gothic ProN','Yu Gothic',ui-monospace,monospace`;
-
-export default function CatMark({ size = 7, className = '' }: { size?: number; className?: string }) {
-  return (
-    <span
-      aria-hidden
-      className={`inline-block whitespace-pre select-none ${className}`}
-      style={{ fontFamily: CAT_FONT, fontSize: size, lineHeight: 1.12, letterSpacing: 0 }}
-    >
-      {CAT.join('\n')}
-    </span>
-  );
-}
-
-export function Wordmark({ className = '' }: { className?: string }) {
-  return (
-    <span className={`flex items-center gap-2 text-[15px] font-semibold tracking-tight ${className}`}>
-      <CatMark size={9} className="text-ink" />
-      schemeow
-    </span>
-  );
+export default function CatMark({ size = 24, head = false, meow = false, className = '' }: { size?: number; head?: boolean; meow?: boolean; className?: string }) {
+  const src = head ? '/cat-head.png' : meow ? '/cat-meow.png' : '/cat.png';
+  return <img src={src} alt="" aria-hidden height={size} style={{ height: size, width: 'auto' }} className={`inline-block shrink-0 select-none ${className}`} draggable={false} />;
 }

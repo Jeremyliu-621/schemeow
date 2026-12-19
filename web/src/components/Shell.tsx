@@ -24,7 +24,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
       >
         <div className="h-[52px] px-5 flex items-center justify-between border-b border-line shrink-0">
           <Link href="/" className="text-[15px] font-semibold tracking-tight">
-            <CatMark size={9} className="text-ink mr-2.5" />schemeow
+            <CatMark head size={24} className="mr-2" />schemeow
           </Link>
           <button className="lg:hidden text-muted" onClick={() => setOpen(false)} aria-label="Close menu">
             <X size={16} />
