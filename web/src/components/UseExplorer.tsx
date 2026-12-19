@@ -77,11 +77,13 @@ export default function UseExplorer() {
           );
         })}
       </ol>
-      <div className="rounded-[14px] border border-line-strong bg-bg-subtle overflow-hidden h-[480px] flex flex-col" aria-live="polite">
+      <div className="stage rounded-[20px] border border-line p-4 sm:p-8">
+      <div className="rounded-[14px] border border-line-strong bg-bg-subtle overflow-hidden h-[480px] flex flex-col shadow-[0_24px_60px_-30px_rgba(60,40,30,0.35)]" aria-live="polite">
         {item.key === 'app' && <AppPanel t={t} />}
         {item.key === 'ci' && <CiPanel t={t} />}
         {item.key === 'agent' && <AgentPanel t={t} />}
         {item.key === 'drift' && <DriftPanel t={t} />}
+      </div>
       </div>
     </div>
   );

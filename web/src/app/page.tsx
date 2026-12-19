@@ -13,15 +13,17 @@ const W = 'w-full max-w-[1400px] mx-auto border-x border-line';
 const P = 'px-6 sm:px-10';
 const broken = results.providers.openai!.failing;
 
-function Band({ id, title, children, body }: { id: string; title: string; children: React.ReactNode; body: React.ReactNode }) {
+function Band({ id, title, children, body, dark, stage }: { id: string; title: string; children: React.ReactNode; body: React.ReactNode; dark?: boolean; stage?: boolean }) {
   return (
-    <section id={id} className="border-b border-line scroll-mt-[52px] overflow-x-clip">
-      <div className={W}>
-        <div className={`${P} py-14 lg:py-16 border-b border-line`}>
-          <h2 className="text-[26px]">{title}</h2>
-          <p className="mt-2 text-[15px] text-body max-w-[62ch] leading-relaxed">{body}</p>
+    <section id={id} className={`scroll-mt-[52px] overflow-x-clip ${dark ? 'theme-dark' : 'border-b border-line'}`}>
+      <div className={dark ? 'w-full max-w-[1400px] mx-auto' : W}>
+        <div className="px-6 pt-24 lg:pt-32 pb-12 lg:pb-16 flex flex-col items-center text-center">
+          <h2 className="text-[34px] sm:text-[42px] lg:text-[48px] max-w-[22ch] text-balance">{title}</h2>
+          <p className="mt-4 text-[16px] sm:text-[17px] text-body max-w-[58ch] leading-relaxed text-balance">{body}</p>
         </div>
-        <div className="px-4 sm:px-10 py-12 lg:py-16">{children}</div>
+        <div className="px-4 sm:px-10 pb-24 lg:pb-32">
+          {stage ? <div className="stage rounded-[20px] border border-line px-4 py-8 sm:p-10 lg:p-14">{children}</div> : children}
+        </div>
       </div>
     </section>
   );
@@ -124,7 +126,7 @@ export default function Landing() {
         </div>
       </header>
 
-      <Band id="how" title="What happens to one tool" body="A real tool from the catalog goes through the same checks an app would hit. When one fails, the fixer rewrites the tool and the checks run again.">
+      <Band id="how" stage title="What happens to one tool" body="A real tool from the catalog goes through the same checks an app would hit. When one fails, the fixer rewrites the tool and the checks run again.">
         <ToolJourney />
       </Band>
 
@@ -132,7 +134,7 @@ export default function Landing() {
         <UseExplorer />
       </Band>
 
-      <Band id="drift" title="Where tools disagree with the vendor’s API" body="A second checker compares Composio’s tools with each vendor’s own published API spec. These are the findings confirmed by hand. Hover the feed to pause it.">
+      <Band id="drift" dark title="Where tools disagree with the vendor’s API" body="A second checker compares Composio’s tools with each vendor’s own published API spec. These are the findings confirmed by hand. Hover the feed to pause it.">
         <DriftFeed />
       </Band>
 

@@ -96,3 +96,46 @@ h3 { font-weight: 400; letter-spacing: -0.02em; line-height: 1.2; }
   to { transform: translateY(calc(-50% - 6px)); }
 }
 .feed-up { animation: feed-up linear infinite; }
+
+/* A dark section: same roles, night values. Tailwind colours read these vars, so everything inside follows. */
+.theme-dark {
+  --bg: #12100f;
+  --bg-subtle: #191715;
+  --bg-strong: #23201d;
+  --paper: #1b1917;
+  --panel: #23201d;
+  --border: #2c2825;
+  --border-strong: #3b3632;
+  --text: #f4f2ef;
+  --text-body: #c4bfb9;
+  --text-muted: #948d86;
+  --text-faint: #6a645e;
+  --bad: #f08a7d;
+  --tint-peach: rgba(240, 138, 125, 0.13);
+  --bad-line: rgba(240, 138, 125, 0.3);
+  --good: #84c595;
+  --tint-sage: rgba(132, 197, 149, 0.12);
+  --good-line: rgba(132, 197, 149, 0.3);
+  /* roles are resolved at :root, so set them here too */
+  --line: var(--border);
+  --line-strong: var(--border-strong);
+  --panel-strong: var(--bg-strong);
+  --ink: var(--text);
+  --body: var(--text-body);
+  --muted: var(--text-muted);
+  --faint: var(--text-faint);
+  --bad-tint: rgba(240, 138, 125, 0.13);
+  --good-tint: rgba(132, 197, 149, 0.12);
+  background: var(--bg);
+  color: var(--text);
+}
+.theme-dark .label { color: var(--text-muted); }
+
+/* Soft lit backdrop for a centrepiece, in straw's tints. */
+.stage {
+  background:
+    radial-gradient(40% 55% at 18% 20%, #f8d3cd 0%, transparent 70%),
+    radial-gradient(45% 60% at 85% 30%, #e0dbf6 0%, transparent 70%),
+    radial-gradient(50% 55% at 55% 100%, #d4e8d9 0%, transparent 70%),
+    #fbfaf9;
+}
