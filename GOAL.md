@@ -4,9 +4,8 @@ Check every tool in Composio's catalog against the LLM providers that have to ac
 Anthropic, Gemini), measure how many break and why, and fix the biggest cause in Composio's
 open-source SDK.
 
-Background and the reasons behind this project: `../../composio-conformance-idea.md` (Part A).
-This repo builds on strict-fuzz (`../strict-fuzz`), which already covers check 2 on generated
-schemas.
+This builds on strict-fuzz, an earlier audit of Composio's strict-mode schema handling, which covers
+check 2 on generated schemas.
 
 ## Facts so far
 
@@ -31,10 +30,10 @@ schemas.
 
 - [x] Full catalog downloaded and reproducible (`src/fetch-catalog.mjs`)
 - [x] Shape survey (`src/survey.mjs` → `data/survey.json`): which JSON Schema features appear, and how often
-- [ ] Check 1 on all three providers, with results cached so reruns are cheap
+- [x] Check 1 on OpenAI and Anthropic, with results cached so reruns are cheap (Gemini: ~40%, out of credits)
 - [ ] Check 2 on the whole catalog
 - [ ] Check 3 on a sample
-- [ ] Report: headline numbers, failures grouped by cause, a minimal repro for each group
+- [x] Report: headline numbers, failures grouped by cause, a minimal repro for each group (README + dashboard)
 - [ ] One PR to ComposioHQ/composio fixing the largest group, with tests (owner approves before
       it is posted)
 
