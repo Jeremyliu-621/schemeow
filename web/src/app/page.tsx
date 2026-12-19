@@ -8,6 +8,7 @@ import ToolJourney from '@/components/ToolJourney';
 import UseExplorer from '@/components/UseExplorer';
 import AsciiFlow from '@/components/AsciiFlow';
 import FooterMark from '@/components/FooterMark';
+import CatMark from '@/components/CatMark';
 import OverviewBody from '@/components/OverviewBody';
 
 const W = 'w-full max-w-[1400px] mx-auto border-x border-line';
@@ -36,7 +37,7 @@ export default function Landing() {
       <nav className="sticky top-0 z-50 h-[52px] border-b border-line bg-bg">
         <div className={`${W} ${P} h-full flex items-center justify-between gap-6 relative`}>
           <Link href="/" className="text-[15px] font-semibold tracking-tight">
-            <span className="font-mono text-[13px] font-normal text-bad mr-1.5 tracking-[-0.12em]" aria-hidden>=^.^=</span>schemeow
+            <CatMark size={9} className="text-ink mr-2.5" />schemeow
           </Link>
           <div className="hidden lg:flex absolute left-1/2 -translate-x-1/2 items-center gap-8 text-[14px] font-medium text-body">
             <a href="#dashboard" className="hover:text-ink">Dashboard</a>
@@ -91,7 +92,7 @@ export default function Landing() {
             </div>
             <div className="flex h-[720px] overflow-hidden">
               <aside className="hidden lg:block w-[220px] shrink-0 bg-bg-subtle border-r border-line" aria-hidden>
-                <p className="h-[52px] px-5 flex items-center border-b border-line text-[15px] font-semibold tracking-tight"><span className="font-mono text-[13px] font-normal text-bad mr-1.5 tracking-[-0.12em]" aria-hidden>=^.^=</span>schemeow</p>
+                <p className="h-[52px] px-5 flex items-center border-b border-line text-[15px] font-semibold tracking-tight"><CatMark size={9} className="text-ink mr-2.5" />schemeow</p>
                 <div className="px-2.5 pt-4">
                 {NAV.map((g) => (
                   <div key={g.group} className="mb-5">
@@ -150,7 +151,7 @@ export default function Landing() {
       <footer className="overflow-hidden">
         <div className={`${W} ${P} pt-10 pb-6 flex flex-wrap items-center justify-between gap-x-8 gap-y-3 text-[13px] text-muted`}>
           <span className="flex items-center text-ink text-[15px] font-semibold tracking-tight">
-            <span className="font-mono text-[13px] font-normal text-bad mr-1.5 tracking-[-0.12em]" aria-hidden>=^.^=</span>schemeow
+            <CatMark size={9} className="text-ink mr-2.5" />schemeow
           </span>
           <span className="flex flex-wrap gap-x-6 gap-y-2">
             <Link href="/dashboard" className="hover:text-ink">Dashboard</Link>

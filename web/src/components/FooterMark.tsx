@@ -1,12 +1,12 @@
 'use client';
 
-// The footer wordmark, kept quiet: "schemeow" and a cat head drawn in the fixed schema text,
+// The footer wordmark, kept quiet: "schemeow" and the logo cat, drawn in the fixed schema text,
 // one soft ink tone, inside a field of halftone dots. Near the cursor the text and dots turn
-// green and the dots swell, then settle back. The cat's pupils follow the cursor; it blinks.
-// Everything is characters on a grid, nothing drawn on top.
+// green and the dots swell, then settle back.
 
 import { useEffect, useRef } from 'react';
 import { GOOD, GOOD_RGB } from '@/lib/schemaText';
+import { CAT, CAT_FONT } from '@/components/CatMark';
 
 const INK = [58, 54, 51];
 const DOT = [168, 162, 158];
@@ -25,8 +25,8 @@ export default function FooterMark({ className = '' }: { className?: string }) {
     let mask = new Float32Array(0);
     let halo = new Float32Array(0);
     let glow = new Float32Array(0);
-    let cat = { x: 0, y: 0, r: 0 };
     let font = '';
+    let catText = { x: 0, top: 0, lh: 0, font: '' };
     const ptr = { x: -1e4, y: -1e4, at: -1e9 };
 
     const build = () => {
@@ -57,27 +57,37 @@ export default function FooterMark({ className = '' }: { className?: string }) {
         return o.measureText(word).width;
       };
       let tw = measure();
-      const total = (f: number, w: number) => w + f * 0.2 + f * 0.36 * 2.2;
+      // the cat: the logo kaomoji, drawn large and thickened so its strokes hold schema text
+      const catW = (f: number) => {
+        o.font = `400 ${f * 0.2}px ${CAT_FONT}`;
+        o.letterSpacing = '0px';
+        return Math.max(...CAT.map((l) => o.measureText(l).width));
+      };
+      const total = (f: number, w: number) => w + f * 0.25 + catW(f);
       fs *= Math.min(1, (W * 0.92) / total(fs, tw));
       tw = measure();
       const x0 = (W - total(fs, tw)) / 2;
       const base = H * 0.5 + fs * 0.33;
       o.fillStyle = '#000';
+      measure();
+      o.textBaseline = 'alphabetic';
       o.fillText(word, x0, base);
-      const r = fs * 0.36;
-      cat = { x: x0 + tw + fs * 0.2 + r * 1.1, y: base - r * 1.02, r };
-      o.beginPath();
-      o.ellipse(cat.x, cat.y, r * 1.08, r, 0, 0, Math.PI * 2);
-      o.fill();
-      for (const s of [-1, 1]) {
-        o.beginPath();
-        o.moveTo(cat.x + s * r * 0.92, cat.y - r * 0.2);
-        o.lineTo(cat.x + s * r * 0.8, cat.y - r * 1.36);
-        o.lineTo(cat.x + s * r * 0.2, cat.y - r * 0.86);
-        o.closePath();
-        o.fill();
-      }
       const a = o.getImageData(0, 0, shape.width, shape.height).data;
+      const cf = fs * 0.2;
+      o.font = `400 ${cf}px ${CAT_FONT}`;
+      o.letterSpacing = '0px';
+      o.strokeStyle = '#000';
+      o.lineWidth = Math.max(CH * 1.1, cf * 0.09);
+      o.lineJoin = 'round';
+      o.textBaseline = 'middle';
+      const lh = cf * 1.12;
+      const cx = x0 + tw + fs * 0.25;
+      const top = H * 0.5 - (lh * CAT.length) / 2 + lh / 2;
+      CAT.forEach((l, k) => {
+        o.fillText(l, cx, top + k * lh);
+        o.strokeText(l, cx, top + k * lh);
+      });
+      catText = { x: cx, top, lh, font: `400 ${cf}px ${CAT_FONT}` };
       const blur = document.createElement('canvas');
       blur.width = shape.width;
       blur.height = shape.height;
@@ -108,18 +118,6 @@ export default function FooterMark({ className = '' }: { className?: string }) {
       ctx.textBaseline = 'middle';
       ctx.textAlign = 'center';
       const R = Math.max(70, H * 0.22);
-      const idle = now - ptr.at > 3000;
-
-      const lx = idle ? cat.x + Math.sin(t * 0.6) * 80 : ptr.x;
-      const ly = idle ? cat.y + Math.cos(t * 0.4) * 30 : ptr.y;
-      const ang = Math.atan2(ly - cat.y, lx - cat.x);
-      const reach = Math.min(1, Math.hypot(lx - cat.x, ly - cat.y) / 250);
-      const blink = !still && t % 4.6 < 0.16;
-      const er = cat.r * 0.3;
-      const pr = cat.r * 0.17;
-      const eyes = [-1, 1].map((s) => ({ x: cat.x + s * cat.r * 0.44, y: cat.y - cat.r * 0.06 }));
-      const po = { x: Math.cos(ang) * er * 0.45 * reach, y: Math.sin(ang) * er * 0.45 * reach };
-      const nose = { x: cat.x, y: cat.y + cat.r * 0.26 };
 
       for (let rr = 0; rr < rows; rr++) {
         const y = rr * CH + CH / 2;
@@ -135,25 +133,6 @@ export default function FooterMark({ className = '' }: { className?: string }) {
           glow[i] = g;
 
           if (mask[i] > 0.5) {
-            let inEye = false;
-            for (const e of eyes) {
-              const dx = (x - e.x) / er;
-              const dy = (y - e.y) / (er * 1.1);
-              if (dx * dx + dy * dy < 1) {
-                inEye = true;
-                const pupil = Math.hypot(x - (e.x + po.x), y - (e.y + po.y)) < pr;
-                if (blink ? Math.abs(y - e.y) < CH * 0.6 : pupil) {
-                  ctx.fillStyle = 'rgba(12,10,9,0.95)';
-                  ctx.fillText(blink ? '-' : '@', x, y);
-                }
-              }
-            }
-            if (inEye) continue;
-            if (Math.abs(x - nose.x) < CW * 0.6 && Math.abs(y - nose.y) < CH * 0.6) {
-              ctx.fillStyle = 'rgba(205,86,72,0.95)';
-              ctx.fillText('v', x, y);
-              continue;
-            }
             const ch = GOOD[(c + rr * 23) % GOOD.length];
             const rgb = mix(INK, g);
             ctx.fillStyle = `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${(0.09 + g * 0.06).toFixed(3)})`;
@@ -161,19 +140,6 @@ export default function FooterMark({ className = '' }: { className?: string }) {
             ctx.fillStyle = `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${(0.78 + g * 0.2).toFixed(3)})`;
             ctx.fillText(ch === ' ' ? '·' : ch, x, y);
           } else {
-            let whisker = false;
-            for (const s of [-1, 1])
-              for (const k of [-1, 0, 1]) {
-                const wy = cat.y + cat.r * 0.3 + k * cat.r * 0.13;
-                const wx0 = cat.x + s * cat.r * 0.95;
-                const along = (x - wx0) * s;
-                if (along > 0 && along < cat.r * 0.55 && Math.abs(y - (wy + k * 0.22 * along)) < CH * 0.5) whisker = true;
-              }
-            if (whisker) {
-              ctx.fillStyle = 'rgba(58,54,51,0.75)';
-              ctx.fillText('-', x, y);
-              continue;
-            }
             const hv = halo[i];
             const breathe = still ? 0 : 0.06 * Math.sin(t * 0.8 - x * 0.004);
             const alpha = (0.07 + hv * 0.5 + breathe * hv) * fadeY + g * 0.4;
@@ -185,6 +151,11 @@ export default function FooterMark({ className = '' }: { className?: string }) {
           }
         }
       }
+      // the logo cat itself, crisp, on top of its halo
+      ctx.font = catText.font;
+      ctx.textAlign = 'left';
+      ctx.fillStyle = `rgba(${INK[0]},${INK[1]},${INK[2]},0.92)`;
+      CAT.forEach((l, k) => ctx.fillText(l, catText.x, catText.top + k * catText.lh));
     };
 
     const loop = (now: number) => {
