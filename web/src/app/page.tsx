@@ -7,6 +7,7 @@ import Proof from '@/components/Proof';
 import ToolJourney from '@/components/ToolJourney';
 import UseExplorer from '@/components/UseExplorer';
 import AsciiFlow from '@/components/AsciiFlow';
+import FooterMark from '@/components/FooterMark';
 import OverviewBody from '@/components/OverviewBody';
 
 const W = 'w-full max-w-[1400px] mx-auto border-x border-line';
@@ -146,11 +147,22 @@ export default function Landing() {
         <Proof />
       </Band>
 
-      <footer>
-        <div className={`${W} ${P} py-8 text-[13px] text-muted flex flex-wrap gap-x-8 gap-y-2`}>
-          <span>Built by Jeremy Liu</span>
-          <span>Independent, not affiliated with Composio</span>
-          <span>Nothing was run against anyone’s account</span>
+      <footer className="overflow-hidden">
+        <div className={`${W} ${P} pt-10 pb-6 flex flex-wrap items-center justify-between gap-x-8 gap-y-3 text-[13px] text-muted`}>
+          <span className="flex items-center text-ink text-[15px] font-semibold tracking-tight">
+            <span className="font-mono text-[13px] font-normal text-bad mr-1.5 tracking-[-0.12em]" aria-hidden>=^.^=</span>schemeow
+          </span>
+          <span className="flex flex-wrap gap-x-6 gap-y-2">
+            <Link href="/dashboard" className="hover:text-ink">Dashboard</Link>
+            <a href="https://github.com/Jeremyliu-621/schemeow" className="hover:text-ink">GitHub</a>
+            <span>Built by Jeremy Liu</span>
+            <span>Independent, not affiliated with Composio</span>
+            <span>Nothing was run against anyone’s account</span>
+          </span>
+        </div>
+        <div className={`${W} relative`}>
+          <FooterMark className="w-full h-[140px] sm:h-[220px] lg:h-[300px]" />
+          <p className="hidden sm:block absolute right-6 sm:right-10 bottom-3 font-mono text-[11.5px] text-faint pointer-events-none">move your cursor over it to fix it</p>
         </div>
       </footer>
     </div>
