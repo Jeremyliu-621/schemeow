@@ -63,14 +63,11 @@ export default function Landing() {
 
       <section id="dashboard" className="border-b border-line scroll-mt-[52px]">
         <div className={`${W}`}>
-          <div className={`${P} pt-20 pb-10 lg:pt-28 lg:pb-12 border-b border-line flex flex-wrap items-end justify-between gap-4`}>
+          <div className={`${P} py-14 lg:py-16 border-b border-line flex flex-wrap items-end justify-between gap-4`}>
             <div>
               <h2 className="text-[26px]">The whole catalog, on one screen</h2>
               <p className="mt-2 text-[15px] text-body max-w-[60ch]">Which apps break, why, and how many can be fixed. This is the live dashboard.</p>
             </div>
-            <Link href="/dashboard" className="text-[14px] font-medium underline underline-offset-4 hover:text-body">
-              Open it full screen
-            </Link>
           </div>
 
           <div className="px-4 sm:px-8 pt-8 lg:pt-12 bg-bg-subtle">
@@ -123,7 +120,7 @@ export default function Landing() {
 
       <section id="how" className="border-b border-line scroll-mt-[52px]">
         <div className={`${W}`}>
-          <div className={`${P} pt-20 pb-10 lg:pt-28 lg:pb-12 border-b border-line`}>
+          <div className={`${P} py-14 lg:py-16 border-b border-line`}>
             <h2 className="text-[26px]">How it works</h2>
           </div>
           <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
@@ -141,7 +138,7 @@ export default function Landing() {
 
       <section id="use" className="border-b border-line scroll-mt-[52px]">
         <div className={`${W} grid grid-cols-1 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)]`}>
-          <div className={`${P} pt-20 pb-12 lg:pt-28 lg:pb-16 border-b lg:border-b-0 lg:border-r border-line`}>
+          <div className={`${P} py-14 lg:py-16 border-b lg:border-b-0 lg:border-r border-line`}>
             <h2 className="text-[26px]">Use it</h2>
             <p className="mt-2 text-[15px] text-body leading-relaxed max-w-[42ch]">
               Fix tools as your app loads them, gate a deploy in CI, or let an agent check its own tools over MCP.
@@ -150,7 +147,7 @@ export default function Landing() {
               All the ways to use it
             </Link>
           </div>
-          <div className={`${P} pt-12 pb-12 lg:pt-28 lg:pb-16 space-y-4 min-w-0`}>
+          <div className={`${P} py-14 lg:py-16 space-y-4 min-w-0`}>
             <div>
               <p className="text-[13px] text-muted mb-1.5">In an app: one option when loading tools</p>
               <Code>{`import { healSchema } from 'tool-conformance/modifier'
