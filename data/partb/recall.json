@@ -1,0 +1,44 @@
+{
+ "at": "2026-12-19T08:35:44.384Z",
+ "kinds": {
+  "enum_invalid": {
+   "planted": 150,
+   "caught": 150,
+   "recall": 1,
+   "misses": []
+  },
+  "enum_missing": {
+   "planted": 150,
+   "caught": 148,
+   "recall": 0.987,
+   "misses": [
+    "YOUTUBE_LIST_COMMENT_THREADS2.order",
+    "GITHUB_ORGS_UPDATE_ISSUE_FIELD.visibility"
+   ]
+  },
+  "required_missing": {
+   "planted": 150,
+   "caught": 150,
+   "recall": 1,
+   "misses": []
+  },
+  "readonly_but_writes": {
+   "planted": 150,
+   "caught": 150,
+   "recall": 1,
+   "misses": []
+  },
+  "type_mismatch": {
+   "planted": 101,
+   "caught": 101,
+   "recall": 1,
+   "misses": []
+  },
+  "scope_not_accepted": {
+   "planted": 150,
+   "caught": 150,
+   "recall": 1,
+   "misses": []
+  }
+ }
+}

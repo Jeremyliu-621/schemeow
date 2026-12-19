@@ -48,6 +48,60 @@ The Gemini run stopped at about 40% of the catalog when the prepaid credits ran 
 
 No tool was ever executed, and nothing ran against anyone's account.
 
+## Part B: do the tools still match the vendor's API?
+
+Part A checks whether the AI accepts a tool. Part B checks whether the tool still matches the API it calls. Vendors change their APIs, and a tool written last year can quietly offer values that no longer work, leave out ones that do, or ask for the wrong OAuth scope.
+
+**Dashboard: https://tool-conformance.vercel.app/dashboard/drift**
+
+I took the 2,568 tools of 11 apps that publish a machine-readable spec: Gmail, Calendar, Drive, Sheets, Docs, Tasks, YouTube (Google discovery documents), GitHub, Stripe, Box and Jira (OpenAPI). I paired each tool with the endpoint it wraps, then compared the two.
+
+| | |
+| --- | ---: |
+| Tools paired with an endpoint and compared | 2,363 |
+| Disagreements | 243, in 214 tools |
+| High severity | 50 |
+
+Some that are easy to check by hand:
+
+- `GITHUB_SEARCH_REPOSITORIES` offers `sort=created`. GitHub has no such sort and ignores it without an error: the results come back in the same order as `sort=bogus`, which I checked live.
+- `BOX_SEARCH_FOR_CONTENT` offers `content_types=tag`. Box calls it `tags`.
+- `GMAIL_UPDATE_POP_SETTINGS` and `GMAIL_UPDATE_LANGUAGE_SETTINGS` list `https://mail.google.com/` as enough. Gmail's discovery document accepts only `gmail.settings.basic` for those methods.
+- Five YouTube write tools (upload a video, create a playlist, subscribe) can be satisfied by `youtube.readonly` alone.
+- Ten Stripe tools send arguments that newer Stripe API versions removed. I dated each one by diffing tagged releases of Stripe's spec: `STRIPE_CREATE_PAYMENT_INTENT.payment_method_types` was replaced by `allowed_payment_method_types` in 2026-09-30.endive, and `STRIPE_UPDATE_CUSTOMER.coupon` was gone by 2025-05-28.basil. These break only for accounts on those versions.
+- 17 tools wrap endpoints the vendor marks deprecated. The GitHub Classroom tools say "Closed" in their own description and are still listed.
+
+### How it works
+
+1. **Specs** ([`partb/specs.mjs`](partb/specs.mjs)). Every spec becomes one list of operations with parameters, enums, required flags, deprecations and accepted OAuth scopes. Google's int64-as-string, OpenAPI `$ref`/`allOf`/`oneOf`, and Drive v2 alongside v3 are all handled.
+2. **Matching** ([`partb/match.mjs`](partb/match.mjs)). A deterministic score combines parameter-name F1 (path parameters count double), name tokens, TF-IDF over descriptions, and whether the tool's verb agrees with the HTTP method. A confident score is accepted as is. Otherwise an LLM judge (gpt-5.4-mini) picks from the top five candidates or says none fits. Composite tools and tools for other APIs correctly get none.
+3. **Checks** ([`partb/diff.mjs`](partb/diff.mjs)). Ten checks, each tied to one published fact: enum values, required arguments, types, OAuth scopes, deprecated endpoints and arguments, and MCP hints (`readOnlyHint` on a write, a DELETE without `destructiveHint`). Every finding carries both values and a link to the vendor's docs.
+
+### How sure I am
+
+I read the findings by hand ([`partb/labels.mjs`](partb/labels.mjs), every label has a reason). Then I measured the checker three ways:
+
+| | Right | Wrong | Precision |
+| --- | ---: | ---: | ---: |
+| The 9 apps the rules were tuned on | 183 | 2 (+5 unclear) | 98.9% |
+| **Box and Jira, held out, rules frozen** | **43** | **17** | **71.7%** |
+| Box and Jira after fixing what the holdout exposed | 43 | 0 | 100% (no longer held out) |
+
+The middle row is the honest number. I added Box and Jira after freezing the rules (the rules file's hash is in [`data/partb/frozen-rules.sha256`](data/partb/frozen-rules.sha256)) and labeled what came out before changing anything. The 17 wrong findings came from five patterns:
+- file uploads;
+- query strings, where `1` and `"1"` are the same;
+- "either this or that" arguments;
+- POST endpoints that only read;
+- two bad matches.
+
+Fixing those removed all 17 and none of the 43 right ones.
+
+**Recall** ([`partb/recall.mjs`](partb/recall.mjs)): I planted a known defect in ~150 correctly matched tools per check, for example an enum value that doesn't exist or a required argument made optional. The checker caught 849 of 851. That measures the checks themselves. It doesn't measure the matching, and it says nothing about kinds of drift no check looks for: response shapes, rate limits, or nesting deeper than one level.
+
+**Matching**: 30 random pairs from the held-out apps were all correct. Bad matches still pile up among the findings: 2 of the 17 errors above came from them.
+
+Not reported as findings: 481 tools that leave out arguments the API supports, and 68 arguments with no counterpart in the spec. Most of those are convenience arguments a wrapper adds on purpose, so they would be noise.
+
 ## Run it
 
 ```bash
@@ -59,6 +113,12 @@ node --env-file=.env.local src/check.mjs openai           # ~75 min, ~43M input 
 node --env-file=.env.local src/report.mjs anthropic openai
 npm test                                                  # the regex rewrites
 
+# Part B
+node partb/fetch.mjs                  # vendor specs + the 11 toolkits from the catalog
+node partb/match.mjs                  # pairs tools with endpoints; the judge needs OPENAI_API_KEY
+node partb/diff.mjs && node partb/precision.mjs && node partb/recall.mjs
+node partb/stripe-history.mjs && node partb/report.mjs
+
 cd web && npm install && npm run sync && npm run dev      # dashboard on :3470
 ```
 
@@ -66,6 +126,6 @@ cd web && npm install && npm run sync && npm run dev      # dashboard on :3470
 
 ## Status
 
-Snapshot of the catalog from December 19, 2026, checked with `@composio/core` 0.36.0. Fixes for the Gemini names, and a write-up of the SDK crash, are being prepared for Composio's repo.
+Snapshot of the catalog from December 19, 2026, checked with `@composio/core` 0.36.0. Vendor specs fetched the same day. Fixes for the Gemini names, and a write-up of the SDK crash, are being prepared for Composio's repo.
 
 Independent project; not affiliated with Composio.

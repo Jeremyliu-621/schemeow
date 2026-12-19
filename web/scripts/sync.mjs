@@ -67,3 +67,17 @@ for (const p of PROVIDERS) {
 fs.mkdirSync('src/data', { recursive: true });
 fs.writeFileSync('src/data/results.json', JSON.stringify(out));
 console.log('wrote src/data/results.json', Object.fromEntries(Object.entries(out.providers).map(([k, v]) => [k, v ? v.buckets : 'not run'])));
+
+// Part B: vendor drift. Slim the report down to what the Drift page shows.
+const partb = '../data/partb/report.json';
+if (fs.existsSync(partb)) {
+  const d = JSON.parse(fs.readFileSync(partb, 'utf8'));
+  const clip = (v) => (Array.isArray(v) ? (v.length > 8 ? [...v.slice(0, 8), `+${v.length - 8} more`] : v) : v);
+  d.findings = d.findings.map((f) => ({
+    id: f.id, kind: f.kind, severity: f.severity, toolkit: f.toolkit, tool: f.tool, method: f.method, path: f.path,
+    param: f.param ?? null, vendor_param: f.vendor_param ?? null, tool_value: clip(f.tool_value) ?? null, vendor_value: clip(f.vendor_value) ?? null,
+    label: f.label ?? null, note: f.label_note ?? null, docs: f.docs ?? null,
+  }));
+  fs.writeFileSync('src/data/drift.json', JSON.stringify(d));
+  console.log('wrote src/data/drift.json', d.totals);
+}

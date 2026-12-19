@@ -27,7 +27,7 @@ export const KINDS = {
   missing_param: { severity: 'low', title: 'Doesn’t expose an argument the API supports', coverage: true },
 };
 
-const READ_VERBS = /(^|[._-])(get|list|search|query|batchget|count|export|preview|render|lookup|check|validate|retrieve|watch|stop|getbatch|download)/i;
+const READ_VERBS = /(^|[._-])(get|list|search|quer(y|ies)|batchget|count|export|preview|render|lookup|check|validate|retrieve|watch|stop|getbatch|download|fetch|bulkfetch|read|execute_read|evaluate)/i;
 
 // Align tool argument names to operation parameter names.
 function align(tool, op) {
@@ -65,7 +65,7 @@ export function diffPair(toolkit, tool, op, { faithful = false } = {}) {
   const map = align(tool, op);
 
   // Behaviour hints vs HTTP method.
-  const verb = op.id.split(/[./]/).pop();
+  const verb = `${op.id.split(/[./]/).pop().replace(/([a-z])([A-Z])/g, '$1_$2')}_${op.path.split('/').filter((x) => x && !x.startsWith('{')).pop() ?? ''}`;
   if (tags.has('readOnlyHint') && (['DELETE', 'PATCH', 'PUT'].includes(op.method) || (op.method === 'POST' && !READ_VERBS.test(verb) && !/search|query|graphql/i.test(op.path))))
     add('readonly_but_writes', { tool_value: 'readOnlyHint', vendor_value: `${op.method} ${op.path}` });
   if (op.method === 'DELETE' && !tags.has('destructiveHint') && !tags.has('readOnlyHint')) add('delete_not_destructive', { tool_value: [...tags].filter((t) => /Hint$/.test(t)).join(', ') || 'no hints', vendor_value: `DELETE ${op.path}` });
@@ -94,14 +94,16 @@ export function diffPair(toolkit, tool, op, { faithful = false } = {}) {
     const vt = simpleType(v.type);
     // Query arrays are often sent comma-joined; an object body field may be a JSON string in a wrapper. Skip those pairs.
     // Google sends 64-bit integers as JSON strings, so `string` is right for them.
-    const benign = (tt === 'string' && (vt === 'array' || vt === 'object')) || (tt === 'array' && vt === 'string' && v.in === 'query') || (tt === 'string' && /int64/.test(v.format ?? ''));
+    const scalarQuery = v.in === 'query' && ['string', 'integer', 'boolean'].includes(tt) && ['string', 'integer', 'boolean'].includes(vt);
+    const fileField = tt === 'object' && (v.format === 'binary' || /^(file|pic|content|attachment|image)$/i.test(vp));
+    const benign = scalarQuery || fileField || (tt === 'string' && (vt === 'array' || vt === 'object')) || (tt === 'array' && vt === 'string' && v.in === 'query') || (tt === 'string' && /int64/.test(v.format ?? ''));
     // Path parameters are interpolated into the URL, where "123" and 123 are the same.
     // Compare against every type the vendor allows (Stripe's trial_end is a timestamp or "now").
     const vts = (v.types?.length ? v.types : [v.type]).map(simpleType);
     if (tt && vt && !vts.includes(tt) && !benign && v.in !== 'path') add('type_mismatch', { param: tp, vendor_param: vp, tool_value: tt, vendor_value: vt });
     // A wrapper may fill a required value itself (a generated UUID, a fetched SHA); when the tool says so,
     // treating it as optional is deliberate.
-    const fills = /auto|automatic|if (not provided|omitted|unspecified)|defaults? to|will be (fetched|generated)|sent as null|fetched for you/i.test(`${t.description ?? ''}`);
+    const fills = /auto|automatic|if (not provided|omitted|unspecified)|defaults? to|will be (fetched|generated)|sent as null|fetched for you|either this|required unless|or `?\w+`? must be provided|\bomit\b|set to null when/i.test(`${t.description ?? ''}`);
     if (v.required && !required.has(tp) && t.default === undefined && v.in !== 'path' && !fills) add('required_missing', { param: tp, vendor_param: vp, tool_value: 'optional, no default', vendor_value: `required (${v.in})` });
     if (v.deprecated) add('deprecated_param', { param: tp, vendor_param: vp, vendor_value: 'deprecated: true' });
   }
@@ -124,7 +126,8 @@ export function diffPair(toolkit, tool, op, { faithful = false } = {}) {
   // gets a 403 from the vendor.
   if (op.scopes?.length) {
     const accepted = new Set(op.scopes);
-    const groups = tool.scope_requirements?.all_of?.map((g) => g.any_of ?? []) ?? (tool.scopes?.length ? [tool.scopes] : []);
+    const groups = (tool.scope_requirements?.all_of?.map((g) => g.any_of ?? []) ?? (tool.scopes?.length ? [tool.scopes] : []))
+      .map((g) => g.map((s) => (typeof s === 'string' ? s : (s.all_of ?? []).find((x) => accepted.has(x)) ?? (s.all_of ?? []).join(' + '))));
     // A tool may call several endpoints and list a group per call: compare only the group that belongs to
     // this endpoint, i.e. the one sharing the most scopes with it.
     const best = groups.map((g) => [g, g.filter((s) => accepted.has(s)).length]).sort((a, b) => b[1] - a[1])[0];

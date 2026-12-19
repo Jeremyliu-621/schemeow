@@ -1,0 +1,359 @@
+{
+ "versions": [
+  "2026-09-30.endive",
+  "2026-07-29.dahlia",
+  "2026-02-25.clover",
+  "2025-08-27.basil",
+  "2025-05-28.basil",
+  "2025-02-24.acacia",
+  "2024-12-18.acacia",
+  "2024-06-20"
+ ],
+ "args": {
+  "STRIPE_CAPTURE_CHARGE|transfer_data_amount": {
+   "op": "PostChargesChargeCapture",
+   "param": "transfer_data_amount",
+   "last_version_with_it": null,
+   "history": {
+    "2026-09-30.endive": false,
+    "2026-07-29.dahlia": false,
+    "2026-02-25.clover": false,
+    "2025-08-27.basil": false,
+    "2025-05-28.basil": false,
+    "2025-02-24.acacia": false,
+    "2024-12-18.acacia": false,
+    "2024-06-20": false
+   }
+  },
+  "STRIPE_CREATE_CHECKOUT_SESSION|payment_method_types": {
+   "op": "PostCheckoutSessions",
+   "param": "payment_method_types",
+   "last_version_with_it": "2026-07-29.dahlia",
+   "history": {
+    "2026-09-30.endive": false,
+    "2026-07-29.dahlia": true,
+    "2026-02-25.clover": true,
+    "2025-08-27.basil": true,
+    "2025-05-28.basil": true,
+    "2025-02-24.acacia": true,
+    "2024-12-18.acacia": true,
+    "2024-06-20": true
+   }
+  },
+  "STRIPE_CREATE_CUSTOMER_SUBSCRIPTION|on_behalf_of": {
+   "op": "PostCustomersCustomerSubscriptions",
+   "param": "on_behalf_of",
+   "last_version_with_it": null,
+   "history": {
+    "2026-09-30.endive": false,
+    "2026-07-29.dahlia": false,
+    "2026-02-25.clover": false,
+    "2025-08-27.basil": false,
+    "2025-05-28.basil": false,
+    "2025-02-24.acacia": false,
+    "2024-12-18.acacia": false,
+    "2024-06-20": false
+   }
+  },
+  "STRIPE_CREATE_EPHEMERAL_KEY|stripe_version": {
+   "op": "PostEphemeralKeys",
+   "param": "stripe_version",
+   "last_version_with_it": null,
+   "history": {
+    "2026-09-30.endive": false,
+    "2026-07-29.dahlia": false,
+    "2026-02-25.clover": false,
+    "2025-08-27.basil": false,
+    "2025-05-28.basil": false,
+    "2025-02-24.acacia": false,
+    "2024-12-18.acacia": false,
+    "2024-06-20": false
+   }
+  },
+  "STRIPE_CREATE_PAYMENT_INTENT|payment_method_types": {
+   "op": "PostPaymentIntents",
+   "param": "payment_method_types",
+   "last_version_with_it": "2026-07-29.dahlia",
+   "history": {
+    "2026-09-30.endive": false,
+    "2026-07-29.dahlia": true,
+    "2026-02-25.clover": true,
+    "2025-08-27.basil": true,
+    "2025-05-28.basil": true,
+    "2025-02-24.acacia": true,
+    "2024-12-18.acacia": true,
+    "2024-06-20": true
+   }
+  },
+  "STRIPE_CREATE_PRODUCT|custom_fields": {
+   "op": "PostProducts",
+   "param": "custom_fields",
+   "last_version_with_it": null,
+   "history": {
+    "2026-09-30.endive": false,
+    "2026-07-29.dahlia": false,
+    "2026-02-25.clover": false,
+    "2025-08-27.basil": false,
+    "2025-05-28.basil": false,
+    "2025-02-24.acacia": false,
+    "2024-12-18.acacia": false,
+    "2024-06-20": false
+   }
+  },
+  "STRIPE_CREATE_PRODUCT|shipping_cost": {
+   "op": "PostProducts",
+   "param": "shipping_cost",
+   "last_version_with_it": null,
+   "history": {
+    "2026-09-30.endive": false,
+    "2026-07-29.dahlia": false,
+    "2026-02-25.clover": false,
+    "2025-08-27.basil": false,
+    "2025-05-28.basil": false,
+    "2025-02-24.acacia": false,
+    "2024-12-18.acacia": false,
+    "2024-06-20": false
+   }
+  },
+  "STRIPE_CREATE_PROMOTION_CODE|coupon": {
+   "op": "PostPromotionCodes",
+   "param": "coupon",
+   "last_version_with_it": "2025-08-27.basil",
+   "history": {
+    "2026-09-30.endive": false,
+    "2026-07-29.dahlia": false,
+    "2026-02-25.clover": false,
+    "2025-08-27.basil": true,
+    "2025-05-28.basil": true,
+    "2025-02-24.acacia": true,
+    "2024-12-18.acacia": true,
+    "2024-06-20": true
+   }
+  },
+  "STRIPE_CREATE_SETUP_INTENT|payment_method_types": {
+   "op": "PostSetupIntents",
+   "param": "payment_method_types",
+   "last_version_with_it": "2026-07-29.dahlia",
+   "history": {
+    "2026-09-30.endive": false,
+    "2026-07-29.dahlia": true,
+    "2026-02-25.clover": true,
+    "2025-08-27.basil": true,
+    "2025-05-28.basil": true,
+    "2025-02-24.acacia": true,
+    "2024-12-18.acacia": true,
+    "2024-06-20": true
+   }
+  },
+  "STRIPE_CREATE_SUBSCRIPTION|promotion_code": {
+   "op": "PostSubscriptions",
+   "param": "promotion_code",
+   "last_version_with_it": "2025-02-24.acacia",
+   "history": {
+    "2026-09-30.endive": false,
+    "2026-07-29.dahlia": false,
+    "2026-02-25.clover": false,
+    "2025-08-27.basil": false,
+    "2025-05-28.basil": false,
+    "2025-02-24.acacia": true,
+    "2024-12-18.acacia": true,
+    "2024-06-20": true
+   }
+  },
+  "STRIPE_CREATE_TERMINAL_CONFIGURATION|reader_security": {
+   "op": "PostTerminalConfigurations",
+   "param": "reader_security",
+   "last_version_with_it": null,
+   "history": {
+    "2026-09-30.endive": false,
+    "2026-07-29.dahlia": false,
+    "2026-02-25.clover": false,
+    "2025-08-27.basil": false,
+    "2025-05-28.basil": false,
+    "2025-02-24.acacia": false,
+    "2024-12-18.acacia": false,
+    "2024-06-20": false
+   }
+  },
+  "STRIPE_GET_CREDIT_NOTES_PREVIEW_LINES|refund": {
+   "op": "GetCreditNotesPreviewLines",
+   "param": "refund",
+   "last_version_with_it": "2025-02-24.acacia",
+   "history": {
+    "2026-09-30.endive": false,
+    "2026-07-29.dahlia": false,
+    "2026-02-25.clover": false,
+    "2025-08-27.basil": false,
+    "2025-05-28.basil": false,
+    "2025-02-24.acacia": true,
+    "2024-12-18.acacia": true,
+    "2024-06-20": true
+   }
+  },
+  "STRIPE_LIST_CHECKOUT_SESSIONS|customer_details_email": {
+   "op": "GetCheckoutSessions",
+   "param": "customer_details_email",
+   "last_version_with_it": null,
+   "history": {
+    "2026-09-30.endive": false,
+    "2026-07-29.dahlia": false,
+    "2026-02-25.clover": false,
+    "2025-08-27.basil": false,
+    "2025-05-28.basil": false,
+    "2025-02-24.acacia": false,
+    "2024-12-18.acacia": false,
+    "2024-06-20": false
+   }
+  },
+  "STRIPE_LIST_PAYMENT_ATTEMPT_RECORDS|ending_before": {
+   "op": "GetPaymentAttemptRecords",
+   "param": "ending_before",
+   "last_version_with_it": null,
+   "history": {
+    "2026-09-30.endive": false,
+    "2026-07-29.dahlia": false,
+    "2026-02-25.clover": false,
+    "2025-08-27.basil": null,
+    "2025-05-28.basil": null,
+    "2025-02-24.acacia": null,
+    "2024-12-18.acacia": null,
+    "2024-06-20": null
+   }
+  },
+  "STRIPE_POST_CUSTOMERS_CUSTOMER_SUBS_SUB_EXPOSED_ID|description": {
+   "op": "PostCustomersCustomerSubscriptionsSubscriptionExposedId",
+   "param": "description",
+   "last_version_with_it": null,
+   "history": {
+    "2026-09-30.endive": false,
+    "2026-07-29.dahlia": false,
+    "2026-02-25.clover": false,
+    "2025-08-27.basil": false,
+    "2025-05-28.basil": false,
+    "2025-02-24.acacia": false,
+    "2024-12-18.acacia": false,
+    "2024-06-20": false
+   }
+  },
+  "STRIPE_POST_SETUP_INTENTS_INTENT|payment_method_types": {
+   "op": "PostSetupIntentsIntent",
+   "param": "payment_method_types",
+   "last_version_with_it": "2026-07-29.dahlia",
+   "history": {
+    "2026-09-30.endive": false,
+    "2026-07-29.dahlia": true,
+    "2026-02-25.clover": true,
+    "2025-08-27.basil": true,
+    "2025-05-28.basil": true,
+    "2025-02-24.acacia": true,
+    "2024-12-18.acacia": true,
+    "2024-06-20": true
+   }
+  },
+  "STRIPE_POST_TERMINAL_CONFIGURATIONS_CONFIGURATION|reader_security": {
+   "op": "PostTerminalConfigurationsConfiguration",
+   "param": "reader_security",
+   "last_version_with_it": null,
+   "history": {
+    "2026-09-30.endive": false,
+    "2026-07-29.dahlia": false,
+    "2026-02-25.clover": false,
+    "2025-08-27.basil": false,
+    "2025-05-28.basil": false,
+    "2025-02-24.acacia": false,
+    "2024-12-18.acacia": false,
+    "2024-06-20": false
+   }
+  },
+  "STRIPE_POST_V1_ACCOUNTS_CAPABILITIES_CAPABILITIES|experimental": {
+   "op": "PostAccountsAccountCapabilitiesCapability",
+   "param": "experimental",
+   "last_version_with_it": null,
+   "history": {
+    "2026-09-30.endive": false,
+    "2026-07-29.dahlia": false,
+    "2026-02-25.clover": false,
+    "2025-08-27.basil": false,
+    "2025-05-28.basil": false,
+    "2025-02-24.acacia": false,
+    "2024-12-18.acacia": false,
+    "2024-06-20": false
+   }
+  },
+  "STRIPE_PROCESS_SETUP_INTENT|customer_consent_collected": {
+   "op": "PostTerminalReadersReaderProcessSetupIntent",
+   "param": "customer_consent_collected",
+   "last_version_with_it": "2024-06-20",
+   "history": {
+    "2026-09-30.endive": false,
+    "2026-07-29.dahlia": false,
+    "2026-02-25.clover": false,
+    "2025-08-27.basil": false,
+    "2025-05-28.basil": false,
+    "2025-02-24.acacia": false,
+    "2024-12-18.acacia": false,
+    "2024-06-20": true
+   }
+  },
+  "STRIPE_UPDATE_CUSTOMER|coupon": {
+   "op": "PostCustomersCustomer",
+   "param": "coupon",
+   "last_version_with_it": "2025-02-24.acacia",
+   "history": {
+    "2026-09-30.endive": false,
+    "2026-07-29.dahlia": false,
+    "2026-02-25.clover": false,
+    "2025-08-27.basil": false,
+    "2025-05-28.basil": false,
+    "2025-02-24.acacia": true,
+    "2024-12-18.acacia": true,
+    "2024-06-20": true
+   }
+  },
+  "STRIPE_UPDATE_CUSTOMER|default_payment_method": {
+   "op": "PostCustomersCustomer",
+   "param": "default_payment_method",
+   "last_version_with_it": null,
+   "history": {
+    "2026-09-30.endive": false,
+    "2026-07-29.dahlia": false,
+    "2026-02-25.clover": false,
+    "2025-08-27.basil": false,
+    "2025-05-28.basil": false,
+    "2025-02-24.acacia": false,
+    "2024-12-18.acacia": false,
+    "2024-06-20": false
+   }
+  },
+  "STRIPE_UPDATE_CUSTOMER_SUBSCRIPTION|description": {
+   "op": "PostCustomersCustomerSubscriptionsSubscriptionExposedId",
+   "param": "description",
+   "last_version_with_it": null,
+   "history": {
+    "2026-09-30.endive": false,
+    "2026-07-29.dahlia": false,
+    "2026-02-25.clover": false,
+    "2025-08-27.basil": false,
+    "2025-05-28.basil": false,
+    "2025-02-24.acacia": false,
+    "2024-12-18.acacia": false,
+    "2024-06-20": false
+   }
+  },
+  "STRIPE_UPDATE_PAYMENT_METHOD|payto": {
+   "op": "PostPaymentMethodsPaymentMethod",
+   "param": "payto",
+   "last_version_with_it": "2026-07-29.dahlia",
+   "history": {
+    "2026-09-30.endive": false,
+    "2026-07-29.dahlia": true,
+    "2026-02-25.clover": true,
+    "2025-08-27.basil": false,
+    "2025-05-28.basil": false,
+    "2025-02-24.acacia": false,
+    "2024-12-18.acacia": false,
+    "2024-06-20": false
+   }
+  }
+ }
+}

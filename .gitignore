@@ -13,3 +13,8 @@ web/.next
 web/out
 web/next-env.d.ts
 web/tsconfig.tsbuildinfo
+# Part B: downloaded vendor specs, raw catalog slice and the judge cache are large or rebuildable.
+data/partb/specs/
+data/partb/tools.jsonl
+data/partb/judge.jsonl
+data/partb/*.log
