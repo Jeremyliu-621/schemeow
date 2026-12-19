@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { fmt, healStats, results } from '@/lib/results';
 import { NAV } from '@/lib/nav';
-import CatalogMap from '@/components/CatalogMap';
+import NameWall from '@/components/NameWall';
 import ToolJourney from '@/components/ToolJourney';
 import UseExplorer from '@/components/UseExplorer';
 import AsciiFlow from '@/components/AsciiFlow';
@@ -121,8 +121,8 @@ export default function Landing() {
         </div>
       </header>
 
-      <Band id="catalog" title="Every app in the catalog" body={<>One letter per app, all {fmt(results.totalToolkits)} of them in alphabetical order. Red ones have a tool that breaks. Hover any app for its numbers, or click to open it.</>}>
-        <CatalogMap />
+      <Band id="catalog" title="The apps that break" body={<>Every app in Composio’s catalog with a tool that breaks, {fmt(results.totalToolkits)} apps checked. The bigger the name, the more of its tools break. Crossed out means the whole app fails to load.</>}>
+        <NameWall />
       </Band>
 
       <Band id="how" title="What happens to one tool" body="A real tool from the catalog goes through the same checks an app would hit. When one fails, the fixer rewrites the tool and the checks run again.">
