@@ -77,10 +77,10 @@ export default function Landing() {
       </section>
 
       <header id="dashboard" className="relative z-10 -mt-16 lg:-mt-24 border-b border-line scroll-mt-[52px]">
-        <div>
-          <div className="px-4 sm:px-10 lg:px-16">
-          <div className="relative mx-auto max-w-[1180px] rounded-t-[6px] border border-b-0 border-line-strong bg-paper overflow-hidden shadow-[0_2px_0_rgba(0,0,0,0.03),0_30px_70px_-30px_rgba(60,40,30,0.35)]">
-            <div className="h-10 px-4 flex items-center gap-3 border-b border-line bg-paper">
+        <div className={W}>
+          <div className="px-4 sm:px-10 pb-24 lg:pb-32">
+          <div className="relative rounded-[20px] border border-line-strong bg-paper overflow-hidden shadow-[0_2px_0_rgba(0,0,0,0.03),0_30px_70px_-30px_rgba(60,40,30,0.35)]">
+            <div className="h-11 px-5 flex items-center gap-3 border-b border-line bg-paper">
               <span className="flex gap-1.5" aria-hidden>
                 <span className="w-2.5 h-2.5 rounded-full bg-line-strong" />
                 <span className="w-2.5 h-2.5 rounded-full bg-line-strong" />
