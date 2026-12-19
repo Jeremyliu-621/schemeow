@@ -1,22 +1,29 @@
 import Link from 'next/link';
 import { fmt, healStats, results } from '@/lib/results';
-import { drift } from '@/lib/drift';
 import { NAV } from '@/lib/nav';
-import Specimen from '@/components/Specimen';
+import CatalogMap from '@/components/CatalogMap';
+import ToolJourney from '@/components/ToolJourney';
+import UseExplorer from '@/components/UseExplorer';
 import AsciiFlow from '@/components/AsciiFlow';
 import OverviewBody from '@/components/OverviewBody';
-import { Code } from '@/components/ui';
 
 const W = 'w-full max-w-[1400px] mx-auto border-x border-line';
 const P = 'px-6 sm:px-10';
 const broken = results.providers.openai!.failing;
 
-const STEPS = [
-  { title: 'Find', value: fmt(broken), body: `tools in Composio’s catalog that ChatGPT can’t use, out of ${fmt(results.totalTools)}. Each one loaded through Composio’s own SDK, exactly as an app would.` },
-  { title: 'Explain', value: '3', body: 'reasons they break: the SDK crashes, the AI rejects the inputs, or the AI rejects the name. Every tool gets the exact error.' },
-  { title: 'Fix', value: fmt(healStats.fixed), body: 'tools repaired automatically and accepted by OpenAI, checked live. One line in an app, or one command in CI.' },
-  { title: 'Watch', value: fmt(drift.totals.findings), body: `places where a tool no longer matches the vendor’s own API, across ${drift.totals.toolkits} apps. Each comes with a tested patch.` },
-];
+function Band({ id, title, children, body }: { id: string; title: string; children: React.ReactNode; body: React.ReactNode }) {
+  return (
+    <section id={id} className="border-b border-line scroll-mt-[52px] overflow-x-clip">
+      <div className={W}>
+        <div className={`${P} py-14 lg:py-16 border-b border-line`}>
+          <h2 className="text-[26px]">{title}</h2>
+          <p className="mt-2 text-[15px] text-body max-w-[62ch] leading-relaxed">{body}</p>
+        </div>
+        <div className="px-4 sm:px-10 py-12 lg:py-16">{children}</div>
+      </div>
+    </section>
+  );
+}
 
 export default function Landing() {
   return (
@@ -28,6 +35,7 @@ export default function Landing() {
           </Link>
           <div className="hidden lg:flex absolute left-1/2 -translate-x-1/2 items-center gap-8 text-[14px] font-medium text-body">
             <a href="#dashboard" className="hover:text-ink">Dashboard</a>
+            <a href="#catalog" className="hover:text-ink">Catalog</a>
             <a href="#how" className="hover:text-ink">How it works</a>
             <a href="#use" className="hover:text-ink">Use it</a>
             <a href="https://github.com/Jeremyliu-621/tool-conformance" className="hover:text-ink">GitHub</a>
@@ -52,7 +60,7 @@ export default function Landing() {
             <Link href="/dashboard" className="btn">
               Open the dashboard
             </Link>
-            <a href="#example" className="btn-quiet">
+            <a href="#how" className="btn-quiet">
               See one fixed
             </a>
           </div>
@@ -113,64 +121,17 @@ export default function Landing() {
         </div>
       </header>
 
-      <section id="example" className="border-b border-line scroll-mt-[52px]">
-        <div className={W}>
-          <div className={`${P} py-14 lg:py-16 border-b border-line`}>
-            <h2 className="text-[26px]">One real tool, before and after</h2>
-            <p className="mt-2 text-[15px] text-body max-w-[60ch]">Three tools from the catalog, one for each way a tool breaks. Flip between how Composio ships it and the fixed version.</p>
-          </div>
-          <div className="px-4 sm:px-10 py-12 lg:py-16 bg-bg-subtle">
-            <div className="mx-auto max-w-[860px]">
-              <Specimen />
-            </div>
-          </div>
-        </div>
-      </section>
+      <Band id="catalog" title="Every app in the catalog" body={<>One letter per app, all {fmt(results.totalToolkits)} of them in alphabetical order. Red ones have a tool that breaks. Hover any app for its numbers, or click to open it.</>}>
+        <CatalogMap />
+      </Band>
 
-      <section id="how" className="border-b border-line scroll-mt-[52px]">
-        <div className={`${W}`}>
-          <div className={`${P} py-14 lg:py-16 border-b border-line`}>
-            <h2 className="text-[26px]">How it works</h2>
-          </div>
-          <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
-            {STEPS.map((s, i) => (
-              <li key={s.title} className={`${P} py-8 border-line ${i < 3 ? 'border-b lg:border-b-0' : ''} ${i % 2 === 0 ? 'sm:border-r' : ''} ${i === 1 ? 'lg:border-r' : ''} ${i < 2 ? 'sm:border-b lg:border-b-0' : 'sm:border-b-0'}`}>
-                <span className="w-6 h-6 rounded-full border border-ink inline-flex items-center justify-center text-[12px] num">{i + 1}</span>
-                <h3 className="mt-4 text-[17px]">{s.title}</h3>
-                <p className={`mt-3 text-[28px] font-semibold num leading-none tracking-[-0.02em] ${i === 0 ? 'text-bad' : i === 2 ? 'text-good' : ''}`}>{s.value}</p>
-                <p className="mt-2 text-[14px] text-body leading-relaxed">{s.body}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
+      <Band id="how" title="What happens to one tool" body="A real tool from the catalog goes through the same checks an app would hit. When one fails, the fixer rewrites the tool and the checks run again.">
+        <ToolJourney />
+      </Band>
 
-      <section id="use" className="border-b border-line scroll-mt-[52px]">
-        <div className={`${W} grid grid-cols-1 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)]`}>
-          <div className={`${P} py-14 lg:py-16 border-b lg:border-b-0 lg:border-r border-line`}>
-            <h2 className="text-[26px]">Use it</h2>
-            <p className="mt-2 text-[15px] text-body leading-relaxed max-w-[42ch]">
-              Fix tools as your app loads them, gate a deploy in CI, or let an agent check its own tools over MCP.
-            </p>
-            <Link href="/dashboard/fix" className="inline-block mt-4 text-[14px] font-medium underline underline-offset-4">
-              All the ways to use it
-            </Link>
-          </div>
-          <div className={`${P} py-14 lg:py-16 space-y-4 min-w-0`}>
-            <div>
-              <p className="text-[13px] text-muted mb-1.5">In an app: one option when loading tools</p>
-              <Code>{`import { healSchema } from 'tool-conformance/modifier'
-
-const tools = await composio.tools.get(userId, { toolkits: ['exa'] }, { modifySchema: healSchema })`}</Code>
-            </div>
-            <div>
-              <p className="text-[13px] text-muted mb-1.5">In a terminal or CI</p>
-              <Code>{`npx github:Jeremyliu-621/tool-conformance check exa
-# 65 tools checked: 15 broken`}</Code>
-            </div>
-          </div>
-        </div>
-      </section>
+      <Band id="use" title="Use it" body="The same checker and fixer, wherever your tools are loaded.">
+        <UseExplorer />
+      </Band>
 
       <footer>
         <div className={`${W} ${P} py-8 text-[13px] text-muted flex flex-wrap gap-x-8 gap-y-2`}>

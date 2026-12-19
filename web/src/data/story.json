@@ -1,0 +1,233 @@
+{
+ "specimens": {
+  "BAMBOOHR_UPLOAD_EMPLOYEE_FILE": {
+   "before": {
+    "slug": "BAMBOOHR_UPLOAD_EMPLOYEE_FILE",
+    "toolkit": "bamboohr",
+    "ok": false,
+    "problems": [
+     {
+      "provider": "openai",
+      "kind": "root_shape",
+      "message": "the API refuses anyOf at the top level"
+     },
+     {
+      "provider": "anthropic",
+      "kind": "root_shape",
+      "message": "the API refuses anyOf at the top level"
+     }
+    ]
+   },
+   "healed": true,
+   "declareAs": "BAMBOOHR_UPLOAD_EMPLOYEE_FILE",
+   "fixes": [
+    {
+     "kind": "root_combinator_merged",
+     "path": "",
+     "from": "anyOf of 2",
+     "to": "one object schema",
+     "why": "OpenAI and Anthropic refuse anyOf/oneOf/allOf at the top level",
+     "exact": false
+    }
+   ],
+   "after": {
+    "slug": "BAMBOOHR_UPLOAD_EMPLOYEE_FILE",
+    "toolkit": "bamboohr",
+    "ok": true,
+    "problems": []
+   }
+  },
+  "BEATRA_MCP_BEATRA.ASSETS.UPLOAD": {
+   "before": {
+    "slug": "BEATRA_MCP_BEATRA.ASSETS.UPLOAD",
+    "toolkit": "beatra_mcp",
+    "ok": false,
+    "problems": [
+     {
+      "provider": "openai",
+      "kind": "name",
+      "message": "openai refuses the function name BEATRA_MCP_BEATRA.ASSETS.UPLOAD"
+     },
+     {
+      "provider": "anthropic",
+      "kind": "name",
+      "message": "anthropic refuses the function name BEATRA_MCP_BEATRA.ASSETS.UPLOAD"
+     }
+    ]
+   },
+   "healed": true,
+   "declareAs": "BEATRA_MCP_BEATRA_ASSETS_UPLOAD",
+   "fixes": [
+    {
+     "kind": "name_made_safe",
+     "path": "",
+     "from": "BEATRA_MCP_BEATRA.ASSETS.UPLOAD",
+     "to": "BEATRA_MCP_BEATRA_ASSETS_UPLOAD",
+     "why": "OpenAI and Anthropic allow only letters, digits, _ and - in function names",
+     "exact": true
+    }
+   ],
+   "after": {
+    "slug": "BEATRA_MCP_BEATRA_ASSETS_UPLOAD",
+    "toolkit": "beatra_mcp",
+    "ok": true,
+    "problems": []
+   }
+  },
+  "EXA_CANCEL_WEBSET": {
+   "before": {
+    "slug": "EXA_CANCEL_WEBSET",
+    "toolkit": "exa",
+    "ok": false,
+    "problems": [
+     {
+      "provider": "openai",
+      "kind": "sdk_throws",
+      "message": "Composio's SDK throws before sending: Invalid pattern regular expression \"^(?!\\\\.{1,2}$)[A-Za-z0-9._:-]+$\" at properties.id: native fallback requires maxLength at most 1000"
+     },
+     {
+      "provider": "anthropic",
+      "kind": "sdk_throws",
+      "message": "Composio's SDK throws before sending: Invalid pattern regular expression \"^(?!\\\\.{1,2}$)[A-Za-z0-9._:-]+$\" at properties.id: native fallback requires maxLength at most 1000"
+     },
+     {
+      "provider": "gemini",
+      "kind": "sdk_throws",
+      "message": "Composio's SDK throws before sending: Invalid pattern regular expression \"^(?!\\\\.{1,2}$)[A-Za-z0-9._:-]+$\" at properties.id: native fallback requires maxLength at most 1000"
+     }
+    ]
+   },
+   "healed": true,
+   "declareAs": "EXA_CANCEL_WEBSET",
+   "fixes": [
+    {
+     "kind": "regex_rewritten",
+     "path": "properties.id",
+     "from": "^(?!\\.{1,2}$)[A-Za-z0-9._:-]+$",
+     "to": "^(?:[A-Za-z0-9_:-][A-Za-z0-9._:-]*|\\.[A-Za-z0-9_:-][A-Za-z0-9._:-]*|\\.\\.[A-Za-z0-9._:-]+)$",
+     "why": "Composio's SDK refuses it: native fallback requires maxLength at most 1000",
+     "exact": true
+    }
+   ],
+   "after": {
+    "slug": "EXA_CANCEL_WEBSET",
+    "toolkit": "exa",
+    "ok": true,
+    "problems": []
+   }
+  }
+ },
+ "mcp": {
+  "checked": 65,
+  "broken": 15,
+  "first": {
+   "slug": "EXA_CANCEL_WEBSET",
+   "toolkit": "exa",
+   "ok": false,
+   "problems": [
+    {
+     "provider": "openai",
+     "kind": "sdk_throws",
+     "message": "Composio's SDK throws before sending: Invalid pattern regular expression \"^(?!\\\\.{1,2}$)[A-Za-z0-9._:-]+$\" at properties.id: native fallback requires maxLength at most 1000"
+    },
+    {
+     "provider": "anthropic",
+     "kind": "sdk_throws",
+     "message": "Composio's SDK throws before sending: Invalid pattern regular expression \"^(?!\\\\.{1,2}$)[A-Za-z0-9._:-]+$\" at properties.id: native fallback requires maxLength at most 1000"
+    },
+    {
+     "provider": "gemini",
+     "kind": "sdk_throws",
+     "message": "Composio's SDK throws before sending: Invalid pattern regular expression \"^(?!\\\\.{1,2}$)[A-Za-z0-9._:-]+$\" at properties.id: native fallback requires maxLength at most 1000"
+    }
+   ]
+  },
+  "healed": 15
+ },
+ "drift": {
+  "covered": [
+   "gmail",
+   "googletasks",
+   "googlecalendar",
+   "googledrive",
+   "googlesheets",
+   "googledocs",
+   "youtube",
+   "github",
+   "stripe",
+   "box",
+   "jira",
+   "trello",
+   "discord",
+   "twilio",
+   "slack"
+  ],
+  "precisionHeldOut": {
+   "real": 43,
+   "fp": 17,
+   "unclear": 0,
+   "findings": 60
+  },
+  "findings": [
+   {
+    "id": "D022",
+    "kind": "enum_invalid",
+    "severity": "high",
+    "tool": "GITHUB_SEARCH_CODE",
+    "param": "sort",
+    "tool_value": [
+     "updated"
+    ],
+    "vendor_value": [
+     "indexed"
+    ],
+    "endpoint": "GET /search/code",
+    "docs": "https://docs.github.com/rest/search/search#search-code",
+    "fix": [
+     {
+      "op": "replace",
+      "path": "/input_parameters/properties/sort/enum",
+      "value": [
+       "indexed"
+      ]
+     }
+    ],
+    "label": "real"
+   },
+   {
+    "id": "D271",
+    "kind": "deprecated_param",
+    "severity": "low",
+    "tool": "GITHUB_SEARCH_CODE",
+    "param": "sort",
+    "vendor_value": "deprecated: true",
+    "endpoint": "GET /search/code",
+    "docs": "https://docs.github.com/rest/search/search#search-code",
+    "fix": [
+     {
+      "op": "remove",
+      "path": "/input_parameters/properties/sort"
+     }
+    ],
+    "label": "real"
+   },
+   {
+    "id": "D272",
+    "kind": "deprecated_param",
+    "severity": "low",
+    "tool": "GITHUB_SEARCH_CODE",
+    "param": "order",
+    "vendor_value": "deprecated: true",
+    "endpoint": "GET /search/code",
+    "docs": "https://docs.github.com/rest/search/search#search-code",
+    "fix": [
+     {
+      "op": "remove",
+      "path": "/input_parameters/properties/order"
+     }
+    ],
+    "label": "real"
+   }
+  ]
+ }
+}
