@@ -23,7 +23,12 @@ const reasonOf = (raw) =>
     [/\$schema/, 'nested $schema'],
     [/alias/, 'parameter names clash'],
     [/Unresolved JSON Schema reference/, 'broken $ref'],
-    [/top level/, 'parameters are anyOf/oneOf at the top'],
+    [/top level|not have 'oneOf'/, 'parameters are anyOf/oneOf at the top'],
+    [/numeric value .* too large/, 'number too large'],
+    [/is not a 'regex'/, 'regex the AI can’t read (\\p{…})'],
+    [/Input tokens exceed/, 'tool too big for the model'],
+    [/ref loops/, 'schema refers to itself'],
+    [/invalid argument/i, 'refused, no reason given'],
     [/^name rejected/, 'name not allowed'],
   ].find(([re]) => re.test(raw))?.[1] ?? raw.replace(/^\w+ rejects: /, '').slice(0, 80);
 

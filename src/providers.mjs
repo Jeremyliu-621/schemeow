@@ -59,7 +59,7 @@ export const PROVIDERS = {
           msg = JSON.parse(msg).error?.message ?? msg;
         } catch {}
         const status = e.status ?? Number(/"code":\s*(\d+)/.exec(String(e.message))?.[1]);
-        if (/quota/i.test(msg) && /day|daily|current quota/i.test(msg)) throw new Error(`Gemini daily quota exhausted: ${msg.slice(0, 160)}`);
+        if (/credits are depleted|prepayment|billing/i.test(msg) || (/quota/i.test(msg) && /day|daily|current quota/i.test(msg))) throw new Error(`Gemini daily quota exhausted: ${msg.slice(0, 160)}`);
         return fail(status, msg);
       }
     },
