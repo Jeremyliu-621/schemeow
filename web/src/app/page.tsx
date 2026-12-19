@@ -3,6 +3,7 @@ import { fmt, healStats, results } from '@/lib/results';
 import { drift } from '@/lib/drift';
 import { NAV } from '@/lib/nav';
 import Specimen from '@/components/Specimen';
+import AsciiFlow from '@/components/AsciiFlow';
 import OverviewBody from '@/components/OverviewBody';
 import { Code } from '@/components/ui';
 
@@ -39,17 +40,29 @@ export default function Landing() {
 
       <header id="dashboard" className="border-b border-line scroll-mt-[52px]">
         <div className={W}>
-          <div className={`${P} pt-14 pb-10 lg:pt-20 lg:pb-12`}>
-            <h1 className="text-3xl sm:text-4xl lg:text-[46px] font-light max-w-[24ch]">
-              {fmt(broken)} Composio tools don’t work with ChatGPT. This finds them and fixes them.
-            </h1>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/dashboard" className="btn">
-                Open the dashboard
-              </Link>
-              <a href="#example" className="btn-quiet">
-                See one fixed
-              </a>
+          <div>
+            <div className={`${P} pt-20 lg:pt-28 pb-10 flex flex-col items-center text-center`}>
+              <h1 className="text-[34px] sm:text-[44px] lg:text-[54px] font-light max-w-[24ch] text-balance">
+                {fmt(broken)} Composio tools don’t work with ChatGPT. This fixes them.
+              </h1>
+              <p className="mt-5 text-[16px] text-[#646464] leading-relaxed max-w-[48ch]">
+                Every tool in the catalog, checked through Composio’s own SDK. {fmt(healStats.fixed)} repaired automatically and accepted by OpenAI.
+              </p>
+              <div className="mt-8 flex flex-wrap justify-center gap-3">
+                <Link href="/dashboard" className="btn">
+                  Open the dashboard
+                </Link>
+                <a href="#example" className="btn-quiet">
+                  See one fixed
+                </a>
+              </div>
+            </div>
+            <div className="relative h-[230px] lg:h-[260px]">
+              <AsciiFlow className="absolute inset-0 w-full h-full" />
+            </div>
+            <div className={`${P} pb-12 flex justify-between text-[12px] text-faint font-mono`} aria-hidden>
+              <span>as Composio ships them</span>
+              <span>after the fix</span>
             </div>
           </div>
           <div className="px-4 sm:px-10 lg:px-16 pt-10 lg:pt-16 bg-[radial-gradient(120%_90%_at_20%_0%,#fbe3df_0%,#f3ece9_45%,#ecebf3_100%)] border-t border-line">
