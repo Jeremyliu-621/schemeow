@@ -36,7 +36,7 @@ const CASES: Case[] = [
     tool: exa.slug,
     reason: 'A regex Composio’s SDK refuses',
     who: 'Composio SDK',
-    error: `InvalidPatternError: Invalid pattern regular expression ${j(exaId.pattern)} at …: native fallback requires maxLength at most 1000`,
+    error: `InvalidPatternError: Invalid pattern regular expression ${j(exaId.pattern)} at properties.id: native fallback requires maxLength at most 1000`,
     fixed: 'Same rule, rewritten without the part the SDK can’t run. It accepts exactly the same IDs. All 65 Exa tools load again.',
     before: [
       { text: '"id": {' },
