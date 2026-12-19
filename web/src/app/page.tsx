@@ -8,6 +8,7 @@ import ToolJourney from '@/components/ToolJourney';
 import UseExplorer from '@/components/UseExplorer';
 import AsciiFlow from '@/components/AsciiFlow';
 import CatMark from '@/components/CatMark';
+import FooterMark from '@/components/FooterMark';
 import OverviewBody from '@/components/OverviewBody';
 
 const W = 'w-full max-w-[1400px] mx-auto border-x border-line';
@@ -160,8 +161,11 @@ export default function Landing() {
             <span>Nothing was run against anyone’s account</span>
           </span>
         </div>
-        <div className={`${W} flex justify-center pt-6 pb-16`}>
+        <div className={`${W} flex justify-center pt-6 pb-4`}>
           <CatMark meow size={220} />
+        </div>
+        <div className={W}>
+          <FooterMark className="w-full h-[140px] sm:h-[220px] lg:h-[300px]" />
         </div>
       </footer>
     </div>
