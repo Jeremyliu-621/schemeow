@@ -46,3 +46,12 @@ h1, h2 { font-weight: 300; letter-spacing: -0.03em; line-height: 1.05; }
 h3 { font-weight: 400; letter-spacing: -0.02em; line-height: 1.2; }
 
 .num { font-variant-numeric: tabular-nums; }
+
+:root {
+  --bg-card: #ffffff;
+  --success: #16a34a;
+  --coral: #e87a6f;
+}
+@theme inline {
+  --color-card: var(--bg-card);
+}
