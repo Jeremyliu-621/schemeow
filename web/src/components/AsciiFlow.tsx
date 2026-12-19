@@ -93,10 +93,10 @@ export default function AsciiFlow({ className = '' }: { className?: string }) {
           if (inten < 0.12) continue;
 
           // keep the headline readable
-          const cx = (c - mid) / (cols * 0.25);
-          const cy = v / 0.3;
+          const cx = (c - mid) / Math.max(cols * 0.3, 360 / CW);
+          const cy = v / 0.36;
           const e = cx * cx + cy * cy;
-          const clear = e < 1 ? Math.pow(e, 2.5) : 1;
+          const clear = e < 1 ? 0 : Math.min(1, (e - 1) / 0.6); // nothing inside the oval, fade in just outside it
           const alpha = Math.min(1, inten * clear * (good ? 0.85 : 0.95));
           if (alpha < 0.05) continue;
 
