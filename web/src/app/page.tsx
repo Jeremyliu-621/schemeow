@@ -38,8 +38,9 @@ export default function Landing() {
         </div>
       </nav>
 
-      <section className="relative h-[86vh] min-h-[600px] max-h-[820px] border-b border-line overflow-hidden">
+      <section className="relative h-[86vh] min-h-[600px] max-h-[820px] overflow-hidden">
         <AsciiFlow className="absolute inset-0 w-full h-full" />
+        <div aria-hidden className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-b from-transparent to-bg" />
         <div className="relative h-full flex flex-col items-center justify-center text-center px-6">
           <h1 className="text-[36px] sm:text-[48px] lg:text-[60px] font-light max-w-[17ch] text-balance">
             {fmt(broken)} broken Composio tools in. Working tools out.
@@ -56,15 +57,15 @@ export default function Landing() {
             </a>
           </div>
         </div>
-        <div className="absolute inset-x-0 bottom-0 px-6 sm:px-10 pb-6 flex justify-between text-[12.5px] font-mono" aria-hidden>
+        <div className="absolute inset-x-0 bottom-0 px-6 sm:px-10 pb-28 lg:pb-32 flex justify-between text-[12.5px] font-mono" aria-hidden>
           <span className="text-bad bg-bg px-1.5 py-0.5 rounded-[var(--radius)]">← as Composio ships them</span>
           <span className="text-good bg-bg px-1.5 py-0.5 rounded-[var(--radius)]">after the fix →</span>
         </div>
       </section>
 
-      <header id="dashboard" className="border-b border-line scroll-mt-[52px]">
-        <div className={W}>
-          <div className="px-4 sm:px-10 lg:px-16 pt-10 lg:pt-16 bg-[radial-gradient(120%_90%_at_20%_0%,#fbe3df_0%,#f3ece9_45%,#ecebf3_100%)] border-t border-line">
+      <header id="dashboard" className="relative z-10 -mt-16 lg:-mt-24 border-b border-line scroll-mt-[52px]">
+        <div>
+          <div className="px-4 sm:px-10 lg:px-16">
           <div className="relative mx-auto max-w-[1180px] rounded-t-[6px] border border-b-0 border-line-strong bg-paper overflow-hidden shadow-[0_2px_0_rgba(0,0,0,0.03),0_30px_70px_-30px_rgba(60,40,30,0.35)]">
             <div className="h-10 px-4 flex items-center gap-3 border-b border-line bg-paper">
               <span className="flex gap-1.5" aria-hidden>
@@ -101,7 +102,7 @@ export default function Landing() {
                 </div>
               </div>
             </div>
-            <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#f4ece8] to-transparent pointer-events-none" />
+            <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-bg via-bg/70 to-transparent pointer-events-none" />
             <div className="absolute inset-x-0 bottom-6 flex justify-center">
               <Link href="/dashboard" className="btn shadow-lg">
                 Open the dashboard
