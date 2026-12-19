@@ -5,3 +5,6 @@ data/raw
 data/gemini.jsonl
 data/gemini-run.log
 scratch
+data/*.jsonl
+!data/sdk-throws.jsonl
+data/*.log

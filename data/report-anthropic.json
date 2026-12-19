@@ -1,0 +1,103 @@
+{
+  "provider": "anthropic",
+  "at": "2026-12-19T05:55:17.068Z",
+  "tools": 147724,
+  "ok": 145587,
+  "sdkThrows": 1503,
+  "rejected": 585,
+  "badName": 52,
+  "unchecked": 0,
+  "failing": 2137,
+  "causes": [
+    {
+      "cause": "SDK throws: InvalidPatternError: Invalid pattern regular expression \"…\" at <path>: native fallback requires maxLength at mo",
+      "tools": 1257,
+      "toolkits": 20,
+      "example": "AIKIDO_ADD_ENDPOINT_PROTECTION_EXCEPTION"
+    },
+    {
+      "cause": "anthropic rejects: input_schema: input_schema does not support <path>, <path>, or <path> at the top level",
+      "tools": 585,
+      "toolkits": 53,
+      "example": "BAMBOOHR_UPLOAD_EMPLOYEE_FILE"
+    },
+    {
+      "cause": "SDK throws: InvalidPatternError: Invalid pattern regular expression \"…\" at <path>: pattern requires unsafe backtracking",
+      "tools": 179,
+      "toolkits": 63,
+      "example": "1CLICKWEBSITE_MCP_CREATE_SITE"
+    },
+    {
+      "cause": "name rejected (anthropic function name rule)",
+      "tools": 52,
+      "toolkits": 2,
+      "example": "BEATRA_MCP_BEATRA.ASSETS.UPLOAD"
+    },
+    {
+      "cause": "SDK throws: Error: Unsupported JSON Schema keyword $schema: schema nodes must use the root schema dialect and",
+      "tools": 31,
+      "toolkits": 1,
+      "example": "THE_DRIVE_AI_MCP_CERTIFY_DOCUMENT"
+    },
+    {
+      "cause": "SDK throws: RangeError: Maximum call stack size exceeded",
+      "tools": 12,
+      "toolkits": 7,
+      "example": "AKKRUDATA_MCP_AKKRU_METRICS"
+    },
+    {
+      "cause": "SDK throws: InvalidPatternError: Invalid pattern regular expression \"…\" at <path>: pattern exceeds N characters",
+      "tools": 7,
+      "toolkits": 2,
+      "example": "STARCOVERY_GENERATE_CAMPAIGN_MATCHES"
+    },
+    {
+      "cause": "SDK throws: RangeError: JSON Schema normalization exceeds N visits.",
+      "tools": 5,
+      "toolkits": 2,
+      "example": "KLAVIYO_CREATE_FLOW"
+    },
+    {
+      "cause": "SDK throws: Error: Cannot alias an open or schema-valued property namespace without ambiguous argument names",
+      "tools": 4,
+      "toolkits": 4,
+      "example": "CONTENTFUL_MCP_SEARCH_ENTRIES"
+    },
+    {
+      "cause": "SDK throws: InvalidPatternError: Invalid pattern regular expression \"…\" at <path>: Invalid regular expression: /^(?i)(subsc",
+      "tools": 2,
+      "toolkits": 1,
+      "example": "EMAILOCTOPUS_CREATE_CONTACT"
+    },
+    {
+      "cause": "SDK throws: Error: Cannot restore aliases inside additionalProperties; provide a schema with value-addressabl",
+      "tools": 2,
+      "toolkits": 1,
+      "example": "MONGODB_MCP_EXPLAIN"
+    },
+    {
+      "cause": "SDK throws: InvalidPatternError: Invalid pattern regular expression \"…\" at $defs.TenDlcBrandProfileInput.<path>: pattern re",
+      "tools": 1,
+      "toolkits": 1,
+      "example": "PHOTON_MCP_CREATE_TEN_DLC_BRAND"
+    },
+    {
+      "cause": "SDK throws: InvalidPatternError: Invalid pattern regular expression \"…\" at $defs.UpdateTenDlcBrandRequestProfileInput.<path",
+      "tools": 1,
+      "toolkits": 1,
+      "example": "PHOTON_MCP_UPDATE_TEN_DLC_BRAND"
+    },
+    {
+      "cause": "SDK throws: InvalidPatternError: Invalid pattern regular expression \"…\" at $defs.StandardServiceItem.<path>: pattern requir",
+      "tools": 1,
+      "toolkits": 1,
+      "example": "SEARCHATLAS_MCP_GBP_MANAGE_SERVICES"
+    },
+    {
+      "cause": "SDK throws: Error: Unresolved JSON Schema reference \"…\".",
+      "tools": 1,
+      "toolkits": 1,
+      "example": "ZILLOW_MCP_ZILLOW_PROPERTY_SEARCH"
+    }
+  ]
+}
