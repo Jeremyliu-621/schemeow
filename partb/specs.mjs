@@ -26,6 +26,13 @@ export const SOURCES = {
   stripe: { file: 'stripe.json', kind: 'openapi', label: 'stripe/openapi spec3' },
   // Held out: added after the rules were frozen, to measure precision on toolkits the rules never saw.
   box: { file: 'box.json', kind: 'openapi', label: 'box/box-openapi', heldOut: true },
+  // Second held-out round: added after the Box/Jira fixes, labeled before any rule changed again.
+  trello: { file: 'trello.json', kind: 'openapi', label: 'Trello REST API (developer.atlassian.com)', heldOut: 'round2' },
+  discord: { file: 'discord.json', kind: 'openapi', label: 'discord/discord-api-spec', heldOut: 'round2' },
+  twilio: { file: 'twilio.json', kind: 'openapi', label: 'twilio/twilio-oai (api v2010)', heldOut: 'round2' },
+  // Freshness gate: Slack's repo is archived and the spec was last updated 2020-10-06. Comparing against
+  // it measures the spec's age, not Composio's drift (round 2 showed exactly that), so it is skipped.
+  slack: { file: 'slack.json', kind: 'openapi', label: 'slackapi/slack-api-specs (Web API, Swagger 2)', heldOut: 'round2', stale: 'archived; last updated 2020-10-06' },
   jira: { file: 'jira.json', kind: 'openapi', label: 'Jira Cloud platform REST API v3 (developer.atlassian.com)', heldOut: true },
 };
 
@@ -136,9 +143,15 @@ function fromOpenAPI(doc) {
       for (const raw of [...shared, ...(op.parameters ?? [])]) {
         const p = deref(raw);
         if (!p?.name) continue;
-        const s = deref(p.schema) ?? {};
+        // Swagger 2 (Slack) puts the type on the parameter itself and sends form fields as formData.
+        if (p.in === 'body' && p.schema) {
+          for (const [name, bs] of Object.entries(bodyProperties(p.schema, deref))) params[name] ??= { in: 'body', type: typeOf(bs), types: typesOf(bs), enum: bs.enum ?? deref(bs.items)?.enum, required: !!bs._required, deprecated: !!bs.deprecated, description: bs.description };
+          continue;
+        }
+        const s = deref(p.schema) ?? (p.type ? p : {});
         params[p.name] = {
-          in: p.in,
+          in: p.in === 'formData' ? 'body' : p.in,
+          form: p.in === 'formData',
           type: typeOf(s),
           types: typesOf(s),
           enum: s.enum ?? deref(s.items)?.enum,
@@ -152,10 +165,12 @@ function fromOpenAPI(doc) {
       }
       const content = deref(op.requestBody)?.content ?? {};
       const media = content['application/json'] ?? content['application/x-www-form-urlencoded'] ?? Object.values(content)[0];
+      const form = !content['application/json'] && !!(content['application/x-www-form-urlencoded'] || content['multipart/form-data']);
       for (const [name, s] of Object.entries(bodyProperties(media?.schema, deref))) {
         if (params[name]) continue;
         params[name] = {
           in: 'body',
+          form,
           type: typeOf(s),
           types: typesOf({ ...s, anyOf: s.anyOf?.map(deref), oneOf: s.oneOf?.map(deref) }),
           enum: s.enum ?? deref(s.items)?.enum,
@@ -177,7 +192,7 @@ function fromOpenAPI(doc) {
         deprecated: !!op.deprecated,
         // OAuth scopes, where the spec lists them per operation (Jira: classic and granular scopes).
         scopes: (() => {
-          const sc = [...(op.security ?? []).flatMap((x) => x.OAuth2 ?? x.oauth2 ?? []), ...(op['x-atlassian-oauth2-scopes'] ?? []).flatMap((x) => x.scopes ?? [])];
+          const sc = [...(op.security ?? []).flatMap((x) => Object.values(x).flat()), ...(op['x-atlassian-oauth2-scopes'] ?? []).flatMap((x) => x.scopes ?? [])];
           return sc.length ? [...new Set(sc)] : null;
         })(),
         params,

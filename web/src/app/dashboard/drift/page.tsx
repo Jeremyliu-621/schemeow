@@ -9,6 +9,11 @@ import { Chip, KpiTile, Row, RowGroup, SearchInput, Section } from '@/components
 const ho = drift.eval.heldOutFrozen;
 const hoAfter = drift.eval.after.heldOut;
 const tune = drift.eval.after.tuning;
+const r2 = drift.eval.round2Frozen;
+const r2After = drift.eval.after.round2;
+const fixes = Object.values(drift.eval.fixes ?? {});
+const fixTotal = fixes.reduce((a, f) => a + f.fixes, 0);
+const fixOk = fixes.reduce((a, f) => a + (f.resolved === f.fixes && !f.introduced ? f.fixes : f.resolved), 0);
 
 function LabelBadge({ f }: { f: Finding }) {
   if (f.label === 'real') return <span className="text-[11px] px-1.5 py-0.5 rounded-[2px] bg-[#e3eae4] text-[#3f6b4a]" title={f.note ?? ''}>checked</span>;
@@ -37,9 +42,9 @@ export default function DriftPage() {
     <div className="space-y-10">
       <div className="max-w-[72ch]">
         <p className="text-[15px] text-body leading-relaxed">
-          Part A asked whether the AI accepts each tool. This page asks whether each tool still matches the API it calls. Every tool in 11 apps was paired
-          with the endpoint it wraps in the vendor’s own published spec (Google’s discovery documents, GitHub’s and Stripe’s OpenAPI files, Box, Jira), then
-          compared: allowed values, required arguments, types, OAuth scopes, deprecations and read/write hints.
+          Part A asked whether the AI accepts each tool. This page asks whether each tool still matches the API it calls. Every tool in 15 apps was paired
+          with the endpoint it wraps in the vendor’s own published spec (Google’s discovery documents and the OpenAPI files of GitHub, Stripe, Box, Jira, Trello, Discord and
+          Twilio), then compared: allowed values, required arguments, types, OAuth scopes, deprecations and read/write hints. Every finding comes with a fix.
         </p>
       </div>
 
@@ -47,7 +52,7 @@ export default function DriftPage() {
         <KpiTile label="Tools compared" value={fmt(drift.totals.compared)} note={`of ${fmt(drift.totals.tools)} tools in ${drift.totals.toolkits} apps`} />
         <KpiTile label="Disagreements" value={fmt(drift.totals.findings)} note={`in ${fmt(drift.totals.toolsWithFindings)} tools`} />
         <KpiTile label="High severity" value={fmt(drift.totals.high)} tone={SEVERITY.high.color} note="calls that fail, or do something the agent didn’t ask for" />
-        <KpiTile label="Right on unseen apps" value={pct(ho.real, ho.real + ho.fp)} note={`${ho.real} of ${ho.real + ho.fp} findings on Box and Jira, before any rule saw them`} />
+        <KpiTile label="Fixes that work" value={`${fixOk}/${fixTotal}`} note="patches that remove their finding and add none, re-checked" />
       </div>
 
       <Section label="How sure we are">
@@ -73,6 +78,20 @@ export default function DriftPage() {
             <p className="text-[14px] num">
               {ho.real} right, {ho.fp} wrong · <span className="font-medium">{pct(ho.real, ho.real + ho.fp)}</span>
               <span className="text-muted"> → {pct(hoAfter.real, hoAfter.real + hoAfter.fp)} after</span>
+            </p>
+          </Row>
+          <Row className="grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-2 items-baseline">
+            <div>
+              <p className="text-[14px] font-medium">Trello, Discord and Twilio, second held-out round</p>
+              <p className="text-[13px] text-muted">
+                Same protocol, rules frozen again. Half wrong, from three new causes: Slack’s published spec is archived and dates from 2020 (now
+                skipped by a freshness check), Trello’s tools use a different OAuth scope system than its spec (now detected per app), and form-encoded
+                fields where every value is text. On first contact with new apps the checker is right 50–70% of the time; each round makes it better.
+              </p>
+            </div>
+            <p className="text-[14px] num">
+              {r2.real} right, {r2.fp} wrong · <span className="font-medium">{pct(r2.real, r2.real + r2.fp)}</span>
+              <span className="text-muted"> → {pct(r2After.real, r2After.real + r2After.fp)} after</span>
             </p>
           </Row>
           <Row className="grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-2 items-baseline">
@@ -189,7 +208,8 @@ export default function DriftPage() {
             <Row key={tk} className="grid grid-cols-2 sm:grid-cols-[1.2fr_2fr_80px_80px_80px] gap-x-3 gap-y-1 items-baseline">
               <span className="text-[14px]">
                 {APP_NAMES[tk] ?? tk}
-                {c.heldOut && <span className="ml-2 text-[11px] px-1.5 py-0.5 rounded-[2px] bg-[#e6eaf3] text-[#45608f]">held out</span>}
+                {c.heldOut && <span className="ml-2 text-[11px] px-1.5 py-0.5 rounded-[2px] bg-[#e6eaf3] text-[#45608f]">{c.heldOut === 'round2' ? 'held out, round 2' : 'held out'}</span>}
+                {c.skipped && <span className="ml-2 text-[11px] px-1.5 py-0.5 rounded-[2px] bg-bg-strong text-muted" title={c.skipped}>spec too old</span>}
               </span>
               <span className="text-[12.5px] text-muted sm:order-none order-last col-span-2 sm:col-span-1">{c.spec}</span>
               <span className="text-[14px] num text-right">{fmt(c.tools)}</span>

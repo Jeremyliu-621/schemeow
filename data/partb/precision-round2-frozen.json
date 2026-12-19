@@ -1,0 +1,92 @@
+{
+ "at": "2026-12-19T09:25:57.510Z",
+ "split": {
+  "tuning": {
+   "real": 183,
+   "fp": 2,
+   "unclear": 5,
+   "findings": 190
+  },
+  "heldOut": {
+   "real": 43,
+   "fp": 0,
+   "unclear": 0,
+   "findings": 43
+  },
+  "round2": {
+   "real": 56,
+   "fp": 57,
+   "unclear": 2,
+   "findings": 115
+  }
+ },
+ "kinds": {
+  "scope_not_accepted": {
+   "findings": 78,
+   "real": 32,
+   "fp": 43,
+   "unclear": 3,
+   "precision": 0.427
+  },
+  "delete_not_destructive": {
+   "findings": 118,
+   "real": 118,
+   "fp": 0,
+   "unclear": 0,
+   "precision": 1
+  },
+  "enum_missing": {
+   "findings": 22,
+   "real": 22,
+   "fp": 0,
+   "unclear": 0,
+   "precision": 1
+  },
+  "deprecated_param": {
+   "findings": 30,
+   "real": 30,
+   "fp": 0,
+   "unclear": 0,
+   "precision": 1
+  },
+  "required_missing": {
+   "findings": 53,
+   "real": 49,
+   "fp": 2,
+   "unclear": 2,
+   "precision": 0.961
+  },
+  "deprecated_endpoint": {
+   "findings": 19,
+   "real": 19,
+   "fp": 0,
+   "unclear": 0,
+   "precision": 1
+  },
+  "enum_invalid": {
+   "findings": 9,
+   "real": 8,
+   "fp": 0,
+   "unclear": 1,
+   "precision": 1
+  },
+  "type_mismatch": {
+   "findings": 18,
+   "real": 3,
+   "fp": 14,
+   "unclear": 1,
+   "precision": 0.176
+  },
+  "readonly_but_writes": {
+   "findings": 1,
+   "real": 1,
+   "fp": 0,
+   "unclear": 0,
+   "precision": 1
+  }
+ },
+ "real": 282,
+ "fp": 59,
+ "unclear": 7,
+ "findings": 348
+}

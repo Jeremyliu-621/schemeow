@@ -48,19 +48,65 @@ The Gemini run stopped at about 40% of the catalog when the prepaid credits ran 
 
 No tool was ever executed, and nothing ran against anyone's account.
 
+## Fix them
+
+Finding broken tools is half the job. [`src/heal.mjs`](src/heal.mjs) rewrites a broken tool so Composio's SDK loads it and the AI accepts it, and lists every change. The SDK itself is the oracle: the healer converts the tool with each provider package, reads the error, fixes that spot, and repeats.
+
+| | |
+| --- | ---: |
+| Tools that failed with ChatGPT in Part A | 2,200 |
+| **Accepted by OpenAI after healing, checked live** | **2,188 (99.5%)** |
+| Healed with exact fixes only (same arguments accepted as before) | 1,469 |
+
+The fixes:
+- lookahead regexes become proven-equivalent rewrites ([`src/rewrites.test.mjs`](src/rewrites.test.mjs) checks every string up to 7–8 characters), or move into the description;
+- top-level `anyOf`/`oneOf`/`allOf`/`not` are merged into one object, with the combinations written out as sentences;
+- dotted names become safe names;
+- nested `$schema`, 64-bit bounds and named regex groups are removed;
+- self-referencing schemas are cut at the back edge.
+
+The 12 that are left: 3 tools too large for any model, 5 Klaviyo flow tools the SDK gives up normalizing, and 4 with unusual root shapes.
+
+## Use it
+
+```bash
+npx github:Jeremyliu-621/tool-conformance check exa         # 65 tools checked: 15 broken (exit code 1)
+npx github:Jeremyliu-621/tool-conformance heal exa --out fixed.json
+npx github:Jeremyliu-621/tool-conformance drift GITHUB_SEARCH_REPOSITORIES
+npx github:Jeremyliu-621/tool-conformance watch exa github --notify
+```
+
+With `COMPOSIO_API_KEY` set, tools come from Composio's API. Checks run offline against Composio's own conversion and the providers' rules; add `--live` to also ask the provider APIs.
+
+**In an app:** one option on `tools.get`. Without it, `tools.get` throws for all of Exa. With it, all 65 Exa tools load and 15 are healed on the way.
+
+```js
+import { healSchema } from 'tool-conformance/modifier' // npm i github:Jeremyliu-621/tool-conformance
+const tools = await composio.tools.get(userId, { toolkits: ['exa'] }, { modifySchema: healSchema })
+```
+
+**For agents:** `tool-conformance mcp` is an MCP server with `check_tools`, `heal_tools` and `tool_drift`, so an agent can check the tools it's about to use and get working definitions back.
+
+```json
+{ "mcpServers": { "tool-conformance": { "command": "npx", "args": ["github:Jeremyliu-621/tool-conformance", "mcp"], "env": { "COMPOSIO_API_KEY": "..." } } } }
+```
+
+**Watching:** `watch` re-checks toolkits, heals what newly broke, saves the healed definitions, and raises an alert only when it matters: a tool it can't heal, or a toolkit that `tools.get` would refuse to load. Alerts go to the console and `data/watch/alerts.jsonl`. With `--notify` they also go to `WATCH_WEBHOOK_URL`, but only when you add `--send`; without it this is a dry run.
+
 ## Part B: do the tools still match the vendor's API?
 
 Part A checks whether the AI accepts a tool. Part B checks whether the tool still matches the API it calls. Vendors change their APIs, and a tool written last year can quietly offer values that no longer work, leave out ones that do, or ask for the wrong OAuth scope.
 
 **Dashboard: https://tool-conformance.vercel.app/dashboard/drift**
 
-I took the 2,568 tools of 11 apps that publish a machine-readable spec: Gmail, Calendar, Drive, Sheets, Docs, Tasks, YouTube (Google discovery documents), GitHub, Stripe, Box and Jira (OpenAPI). I paired each tool with the endpoint it wraps, then compared the two.
+I took the tools of 15 apps that publish a machine-readable spec: Gmail, Calendar, Drive, Sheets, Docs, Tasks, YouTube (Google discovery documents), GitHub, Stripe, Box, Jira, Trello, Discord and Twilio (OpenAPI), plus Slack, which is skipped because its spec is archived and dates from 2020. I paired each tool with the endpoint it wraps, then compared the two.
 
 | | |
 | --- | ---: |
-| Tools paired with an endpoint and compared | 2,363 |
-| Disagreements | 243, in 214 tools |
-| High severity | 50 |
+| Tools paired with an endpoint and compared | 2,852 |
+| Disagreements | 298, in 261 tools |
+| High severity | 89 |
+| Findings with a fix (a JSON Patch) that removes them when re-checked | 296 of 296 |
 
 Some that are easy to check by hand:
 
@@ -86,6 +132,8 @@ I read the findings by hand ([`partb/labels.mjs`](partb/labels.mjs), every label
 | The 9 apps the rules were tuned on | 183 | 2 (+5 unclear) | 98.9% |
 | **Box and Jira, held out, rules frozen** | **43** | **17** | **71.7%** |
 | Box and Jira after fixing what the holdout exposed | 43 | 0 | 100% (no longer held out) |
+| **Trello, Discord, Twilio, Slack: round 2, rules frozen again** | **56** | **57** | **49.6%** |
+| Round 2 after fixing what it exposed | 56 | 1 | 98.2% |
 
 The middle row is the honest number. I added Box and Jira after freezing the rules (the rules file's hash is in [`data/partb/frozen-rules.sha256`](data/partb/frozen-rules.sha256)) and labeled what came out before changing anything. The 17 wrong findings came from five patterns:
 - file uploads;
@@ -96,11 +144,18 @@ The middle row is the honest number. I added Box and Jira after freezing the rul
 
 Fixing those removed all 17 and none of the 43 right ones.
 
-**Recall** ([`partb/recall.mjs`](partb/recall.mjs)): I planted a known defect in ~150 correctly matched tools per check, for example an enum value that doesn't exist or a required argument made optional. The checker caught 849 of 851. That measures the checks themselves. It doesn't measure the matching, and it says nothing about kinds of drift no check looks for: response shapes, rate limits, or nesting deeper than one level.
+Round 2 ([`data/partb/frozen-rules-round2.sha256`](data/partb/frozen-rules-round2.sha256)) did worse, and taught more. Three causes:
+- Slack's published spec is archived and last changed in 2020, so it flagged every modern Slack scope. A freshness gate now skips specs like that.
+- Trello's tools use classic OAuth scopes while its spec lists Atlassian's granular ones. A check now detects, per app, when the tools and the spec use different scope systems.
+- In form-encoded bodies every value travels as text.
+
+So on first contact with apps it hasn't seen, the checker is right 50–70% of the time. Every round makes it better, and the numbers above are reported at the point each was measured.
+
+**Recall** ([`partb/recall.mjs`](partb/recall.mjs)): I planted a known defect in ~150 correctly matched tools per check, for example an enum value that doesn't exist or a required argument made optional. The checker caught 866 of 868. That measures the checks themselves. It doesn't measure the matching, and it says nothing about kinds of drift no check looks for: response shapes, rate limits, or nesting deeper than one level.
 
 **Matching**: 30 random pairs from the held-out apps were all correct. Bad matches still pile up among the findings: 2 of the 17 errors above came from them.
 
-Not reported as findings: 481 tools that leave out arguments the API supports, and 68 arguments with no counterpart in the spec. Most of those are convenience arguments a wrapper adds on purpose, so they would be noise.
+Not reported as findings: 565 tools that leave out arguments the API supports, and 123 arguments with no counterpart in the spec. Most of those are convenience arguments a wrapper adds on purpose, so they would be noise.
 
 ## Run it
 
@@ -117,7 +172,8 @@ npm test                                                  # the regex rewrites
 node partb/fetch.mjs                  # vendor specs + the 11 toolkits from the catalog
 node partb/match.mjs                  # pairs tools with endpoints; the judge needs OPENAI_API_KEY
 node partb/diff.mjs && node partb/precision.mjs && node partb/recall.mjs
-node partb/stripe-history.mjs && node partb/report.mjs
+node partb/stripe-history.mjs && node partb/report.mjs && node partb/verify-fixes.mjs
+node src/heal-check.mjs openai          # heal every Part A failure and re-check it live
 
 cd web && npm install && npm run sync && npm run dev      # dashboard on :3470
 ```

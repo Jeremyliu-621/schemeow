@@ -1,0 +1,55 @@
+{
+ "at": "2026-12-19T09:26:50.340Z",
+ "kinds": {
+  "deprecated_endpoint": {
+   "fixes": 19,
+   "resolved": 19,
+   "introduced": 0
+  },
+  "enum_invalid": {
+   "fixes": 9,
+   "resolved": 9,
+   "introduced": 0
+  },
+  "param_removed": {
+   "fixes": 10,
+   "resolved": 10,
+   "introduced": 0
+  },
+  "readonly_but_writes": {
+   "fixes": 1,
+   "resolved": 1,
+   "introduced": 0
+  },
+  "required_missing": {
+   "fixes": 49,
+   "resolved": 49,
+   "introduced": 0
+  },
+  "delete_not_destructive": {
+   "fixes": 118,
+   "resolved": 118,
+   "introduced": 0
+  },
+  "enum_missing": {
+   "fixes": 22,
+   "resolved": 22,
+   "introduced": 0
+  },
+  "scope_not_accepted": {
+   "fixes": 35,
+   "resolved": 35,
+   "introduced": 0
+  },
+  "type_mismatch": {
+   "fixes": 3,
+   "resolved": 3,
+   "introduced": 0
+  },
+  "deprecated_param": {
+   "fixes": 30,
+   "resolved": 30,
+   "introduced": 0
+  }
+ }
+}

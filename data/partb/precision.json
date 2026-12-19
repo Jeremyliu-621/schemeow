@@ -1,30 +1,36 @@
 {
- "at": "2026-12-19T08:35:13.973Z",
+ "at": "2026-12-19T09:26:31.594Z",
  "split": {
   "tuning": {
    "real": 183,
-   "fp": 2,
-   "unclear": 5,
-   "findings": 190
+   "fp": 1,
+   "unclear": 4,
+   "findings": 188
   },
   "heldOut": {
    "real": 43,
    "fp": 0,
    "unclear": 0,
    "findings": 43
+  },
+  "round2": {
+   "real": 56,
+   "fp": 1,
+   "unclear": 0,
+   "findings": 57
   }
  },
  "kinds": {
   "scope_not_accepted": {
-   "findings": 34,
-   "real": 31,
+   "findings": 35,
+   "real": 32,
    "fp": 0,
    "unclear": 3,
    "precision": 1
   },
   "delete_not_destructive": {
-   "findings": 103,
-   "real": 103,
+   "findings": 118,
+   "real": 118,
    "fp": 0,
    "unclear": 0,
    "precision": 1
@@ -37,39 +43,32 @@
    "precision": 1
   },
   "deprecated_param": {
-   "findings": 29,
-   "real": 29,
+   "findings": 30,
+   "real": 30,
    "fp": 0,
    "unclear": 0,
    "precision": 1
   },
   "required_missing": {
-   "findings": 14,
-   "real": 13,
+   "findings": 50,
+   "real": 49,
    "fp": 1,
    "unclear": 0,
-   "precision": 0.929
+   "precision": 0.98
   },
   "deprecated_endpoint": {
-   "findings": 17,
-   "real": 17,
+   "findings": 19,
+   "real": 19,
    "fp": 0,
    "unclear": 0,
    "precision": 1
   },
   "enum_invalid": {
-   "findings": 8,
-   "real": 7,
+   "findings": 9,
+   "real": 8,
    "fp": 0,
    "unclear": 1,
    "precision": 1
-  },
-  "type_mismatch": {
-   "findings": 5,
-   "real": 3,
-   "fp": 1,
-   "unclear": 1,
-   "precision": 0.75
   },
   "readonly_but_writes": {
    "findings": 1,
@@ -77,10 +76,17 @@
    "fp": 0,
    "unclear": 0,
    "precision": 1
+  },
+  "type_mismatch": {
+   "findings": 4,
+   "real": 3,
+   "fp": 1,
+   "unclear": 0,
+   "precision": 0.75
   }
  },
- "real": 226,
+ "real": 282,
  "fp": 2,
- "unclear": 5,
- "findings": 233
+ "unclear": 4,
+ "findings": 288
 }

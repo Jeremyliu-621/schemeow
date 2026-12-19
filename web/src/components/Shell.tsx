@@ -6,7 +6,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
-import { AppWindow, BookOpen, GitCompareArrows, House, PanelLeft, TriangleAlert, Wrench } from 'lucide-react';
+import { AppWindow, BookOpen, GitCompareArrows, House, PanelLeft, Stethoscope, TriangleAlert, Wrench } from 'lucide-react';
 import { checkedProviders, PROVIDERS, results } from '@/lib/results';
 
 const NAV = [
@@ -14,10 +14,11 @@ const NAV = [
   { label: 'Apps', href: '/dashboard/apps', icon: AppWindow },
   { label: 'Broken tools', href: '/dashboard/tools', icon: Wrench },
   { label: 'Reasons', href: '/dashboard/reasons', icon: TriangleAlert },
+  { label: 'Fix them', href: '/dashboard/fix', icon: Stethoscope },
   { label: 'API drift', href: '/dashboard/drift', icon: GitCompareArrows },
 ];
 
-const TITLES: Record<string, string> = { '/dashboard': 'Overview', '/dashboard/apps': 'Apps', '/dashboard/tools': 'Broken tools', '/dashboard/reasons': 'Reasons', '/dashboard/drift': 'API drift' };
+const TITLES: Record<string, string> = { '/dashboard': 'Overview', '/dashboard/apps': 'Apps', '/dashboard/tools': 'Broken tools', '/dashboard/reasons': 'Reasons', '/dashboard/drift': 'API drift', '/dashboard/fix': 'Fix them' };
 
 export default function Shell({ children }: { children: React.ReactNode }) {
   const path = usePathname().replace(/\/$/, '') || '/';

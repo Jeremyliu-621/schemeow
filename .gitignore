@@ -18,3 +18,4 @@ data/partb/specs/
 data/partb/tools.jsonl
 data/partb/judge.jsonl
 data/partb/*.log
+data/watch/

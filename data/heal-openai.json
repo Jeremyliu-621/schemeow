@@ -1,0 +1,128 @@
+{
+ "at": "2026-12-19T09:17:39.795Z",
+ "provider": "openai",
+ "failingBefore": 2200,
+ "fixedNow": 2188,
+ "exactFixes": 1469,
+ "inputTokens": 1208214,
+ "byCause": {
+  "SDK throws: InvalidPatternError: Invalid pattern regular expression \"…\" at <path>: pattern": {
+   "tools": 186,
+   "fixed": 186
+  },
+  "SDK throws: InvalidPatternError: Invalid pattern regular expression \"…\" at <path>: native ": {
+   "tools": 1257,
+   "fixed": 1257
+  },
+  "SDK throws: RangeError: Maximum call stack size exceeded": {
+   "tools": 12,
+   "fixed": 12
+  },
+  "openai rejects: Invalid schema for function '…': schema must have type '…' and not have '…": {
+   "tools": 593,
+   "fixed": 590
+  },
+  "name rejected (openai function name rule)": {
+   "tools": 49,
+   "fixed": 49
+  },
+  "openai rejects: Invalid function parameters for '…': a numeric value in the function param": {
+   "tools": 42,
+   "fixed": 42
+  },
+  "openai rejects: Input tokens exceed the configured limit of N tokens. Your messages result": {
+   "tools": 3,
+   "fixed": 0
+  },
+  "SDK throws: InvalidPatternError: Invalid pattern regular expression \"…\" at <path>: Invalid": {
+   "tools": 2,
+   "fixed": 2
+  },
+  "openai rejects: Invalid schema for function '…'. Please ensure it is a valid JSON Schema.": {
+   "tools": 1,
+   "fixed": 0
+  },
+  "SDK throws: RangeError: JSON Schema normalization exceeds N visits.": {
+   "tools": 5,
+   "fixed": 0
+  },
+  "openai rejects: Invalid schema for function '…': '…' is not a '…'.": {
+   "tools": 13,
+   "fixed": 13
+  },
+  "openai rejects: Invalid schema for function '…': \"…\" is not a '…'.": {
+   "tools": 2,
+   "fixed": 2
+  },
+  "SDK throws: InvalidPatternError: Invalid pattern regular expression \"…\" at $defs.TenDlcBra": {
+   "tools": 1,
+   "fixed": 1
+  },
+  "SDK throws: InvalidPatternError: Invalid pattern regular expression \"…\" at $defs.UpdateTen": {
+   "tools": 1,
+   "fixed": 1
+  },
+  "SDK throws: InvalidPatternError: Invalid pattern regular expression \"…\" at $defs.StandardS": {
+   "tools": 1,
+   "fixed": 1
+  },
+  "SDK throws: Error: Unsupported JSON Schema keyword $schema: schema nodes must use the root": {
+   "tools": 31,
+   "fixed": 31
+  },
+  "SDK throws: Error: Unresolved JSON Schema reference \"…\".": {
+   "tools": 1,
+   "fixed": 1
+  }
+ },
+ "stillFailing": [
+  [
+   "BUDDY_WORKS_CREATE_TARGET",
+   "Input tokens exceed the configured limit of 272000 tokens. Your messages resulted in 296637 tokens. Please reduce the length of the messages."
+  ],
+  [
+   "BUDDY_WORKS_UPDATE_TARGET",
+   "Input tokens exceed the configured limit of 272000 tokens. Your messages resulted in 297542 tokens. Please reduce the length of the messages."
+  ],
+  [
+   "CLOVER_UPSERT_CUSTOM_ORDER",
+   "Input tokens exceed the configured limit of 272000 tokens. Your messages resulted in 275083 tokens. Please reduce the length of the messages."
+  ],
+  [
+   "FAL_AI_SUBMIT_ASYNC_JOB",
+   "Invalid schema for function 't0': schema must have type 'object' and not have 'oneOf'/'anyOf'/'allOf'/'enum'/'const'/'not' at the top level."
+  ],
+  [
+   "GAINSIGHT_MCP_ASK_SCORECARD",
+   "Invalid schema for function 't0': schema must have type 'object' and not have 'oneOf'/'anyOf'/'allOf'/'enum'/'const'/'not' at the top level."
+  ],
+  [
+   "KLAVIYO_CREATE_FLOW",
+   "JSON Schema normalization exceeds 100000 visits."
+  ],
+  [
+   "KLAVIYO_CREATE_FLOW_ACTION",
+   "JSON Schema normalization exceeds 100000 visits."
+  ],
+  [
+   "KLAVIYO_UPDATE_FLOW_ACTION",
+   "JSON Schema normalization exceeds 100000 visits."
+  ],
+  [
+   "KLAVIYO_MCP_CREATE_FLOW",
+   "JSON Schema normalization exceeds 100000 visits."
+  ],
+  [
+   "KLAVIYO_MCP_UPDATE_FLOW_ACTION",
+   "JSON Schema normalization exceeds 100000 visits."
+  ],
+  [
+   "RAILWAY_DEPLOY_TEMPLATE",
+   "Invalid schema for function 't0': schema must have type 'object' and not have 'oneOf'/'anyOf'/'allOf'/'enum'/'const'/'not' at the top level."
+  ],
+  [
+   "RAILWAY_STAGE_TEMPLATE",
+   "Invalid schema for function 't0': schema must have type 'object' and not have 'oneOf'/'anyOf'/'allOf'/'enum'/'const'/'not' at the top level."
+  ]
+ ]
+}

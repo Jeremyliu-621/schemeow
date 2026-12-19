@@ -7,6 +7,7 @@ const read = (f) => JSON.parse(fs.readFileSync(`data/partb/${f}`, 'utf8'));
 const { coverage, findings } = read('findings.json');
 const precision = read('precision.json');
 const frozen = read('precision-frozen.json');
+const frozen2 = read('precision-round2-frozen.json');
 const recall = read('recall.json');
 const history = read('stripe-history.json');
 
@@ -22,6 +23,32 @@ for (const [key, h] of Object.entries(history.args)) {
   if (!f) continue;
   drift.push({ ...f, kind: 'param_removed', severity: 'high', vendor_value: `last in API ${h.last_version_with_it}; gone by ${history.versions.find((v, i, a) => a[i + 1] === h.last_version_with_it) ?? 'the next version'}`, label: 'real', label_note: 'found by diffing tagged Stripe specs', docs: docs[`stripe|${f.op}`] ?? null });
 }
+// A suggested fix for each finding, as an RFC 6902 JSON Patch against the tool's catalog definition.
+const catalog = new Map(fs.readFileSync('data/partb/tools.jsonl', 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)).map((t) => [t.slug, t]));
+const ptr = (...k) => '/' + k.map((x) => String(x).replace(/~/g, '~0').replace(/\//g, '~1')).join('/');
+function fixFor(f) {
+  const t = catalog.get(f.tool);
+  const prop = f.param ? t?.input_parameters?.properties?.[f.param] : null;
+  const enumKey = prop?.enum ? ['enum'] : prop?.items?.enum ? ['items', 'enum'] : null;
+  const tags = t?.tags ?? [];
+  switch (f.kind) {
+    case 'enum_invalid': return enumKey && [{ op: 'replace', path: ptr('input_parameters', 'properties', f.param, ...enumKey), value: (prop.enum ?? prop.items.enum).filter((v) => !f.tool_value.includes(v)) }];
+    case 'enum_missing': return enumKey && [{ op: 'replace', path: ptr('input_parameters', 'properties', f.param, ...enumKey), value: [...(prop.enum ?? prop.items.enum), ...f.vendor_value] }];
+    case 'required_missing': return t?.input_parameters?.required ? [{ op: 'add', path: ptr('input_parameters', 'required', '-'), value: f.param }] : [{ op: 'add', path: ptr('input_parameters', 'required'), value: [f.param] }];
+    case 'type_mismatch': return [{ op: 'replace', path: ptr('input_parameters', 'properties', f.param, 'type'), value: f.vendor_value }];
+    case 'deprecated_param': case 'param_removed': return [{ op: 'remove', path: ptr('input_parameters', 'properties', f.param) }];
+    case 'readonly_but_writes': return [{ op: 'replace', path: ptr('tags'), value: [...tags.filter((x) => x !== 'readOnlyHint'), 'updateHint'] }];
+    case 'delete_not_destructive': return [{ op: 'replace', path: ptr('tags'), value: [...new Set([...tags, 'destructiveHint'])] }];
+    case 'scope_not_accepted': {
+      const groups = t?.scope_requirements?.all_of ?? [];
+      return groups.flatMap((g, i) => (g.any_of ?? []).some((s) => f.tool_value.includes(s)) ? [{ op: 'replace', path: ptr('scope_requirements', 'all_of', i, 'any_of'), value: (g.any_of ?? []).filter((s) => !f.tool_value.includes(s)).concat(f.vendor_value.filter((s) => !(g.any_of ?? []).includes(s)).slice(0, 1)) }] : []);
+    }
+    case 'deprecated_endpoint': return [{ op: 'add', path: ptr('is_deprecated'), value: true }];
+    default: return null;
+  }
+}
+for (const f of drift) f.fix = f.label === 'fp' ? null : fixFor(f) ?? null;
+
 const sevRank = { high: 0, medium: 1, low: 2 };
 drift.sort((a, b) => sevRank[a.severity] - sevRank[b.severity] || a.kind.localeCompare(b.kind) || a.tool.localeCompare(b.tool));
 drift.forEach((f, i) => (f.id = `D${String(i + 1).padStart(3, '0')}`));
@@ -32,7 +59,7 @@ for (const f of drift) {
   k.count++; if (f.label) k[f.label]++;
   k.toolkits[f.toolkit] = (k.toolkits[f.toolkit] ?? 0) + 1;
 }
-const toolkits = Object.fromEntries(Object.entries(coverage).map(([tk, c]) => [tk, { ...c, heldOut: !!SOURCES[tk].heldOut, findings: drift.filter((f) => f.toolkit === tk).length, toolsWithFindings: new Set(drift.filter((f) => f.toolkit === tk).map((f) => f.tool)).size }]));
+const toolkits = Object.fromEntries(Object.entries(coverage).map(([tk, c]) => [tk, { ...c, heldOut: SOURCES[tk].heldOut ?? false, findings: drift.filter((f) => f.toolkit === tk).length, toolsWithFindings: new Set(drift.filter((f) => f.toolkit === tk).map((f) => f.tool)).size }]));
 const report = {
   at: new Date().toISOString(),
   totals: {
@@ -45,6 +72,8 @@ const report = {
   },
   eval: {
     heldOutFrozen: frozen.split.heldOut,
+    round2Frozen: frozen2.split.round2,
+    fixes: fs.existsSync('data/partb/fix-verification.json') ? read('fix-verification.json').kinds : null,
     tuningFrozen: frozen.split.tuning,
     after: precision.split,
     recall: recall.kinds,

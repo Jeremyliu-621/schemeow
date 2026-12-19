@@ -5,7 +5,7 @@ import { SOURCES } from './specs.mjs';
 import { LABELS, defaultFor } from './labels.mjs';
 const { findings } = JSON.parse(fs.readFileSync('data/partb/findings.json', 'utf8'));
 const rows = {};
-const split = { tuning: { real: 0, fp: 0, unclear: 0, findings: 0 }, heldOut: { real: 0, fp: 0, unclear: 0, findings: 0 } };
+const split = { tuning: { real: 0, fp: 0, unclear: 0, findings: 0 }, heldOut: { real: 0, fp: 0, unclear: 0, findings: 0 }, round2: { real: 0, fp: 0, unclear: 0, findings: 0 } };
 const unlabeled = [];
 for (const f of findings) {
   if (KINDS[f.kind].coverage) continue;
@@ -14,7 +14,7 @@ for (const f of findings) {
   r.findings++;
   if (!l) unlabeled.push(`${f.kind}|${f.tool}|${f.param ?? ''}`);
   else r[l[0]]++;
-  const sp = split[SOURCES[f.toolkit]?.heldOut ? 'heldOut' : 'tuning'];
+  const sp = split[SOURCES[f.toolkit]?.heldOut === 'round2' ? 'round2' : SOURCES[f.toolkit]?.heldOut ? 'heldOut' : 'tuning'];
   sp.findings++;
   if (l) sp[l[0]]++;
   f.label = l?.[0] ?? null;

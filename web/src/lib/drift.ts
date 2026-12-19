@@ -27,12 +27,14 @@ export type Drift = {
   totals: { toolkits: number; tools: number; compared: number; findings: number; toolsWithFindings: number; high: number };
   eval: {
     heldOutFrozen: Split;
+    round2Frozen: Split;
+    fixes: Record<string, { fixes: number; resolved: number; introduced: number }> | null;
     tuningFrozen: Split;
-    after: { tuning: Split; heldOut: Split };
+    after: { tuning: Split; heldOut: Split; round2: Split };
     recall: Record<string, { planted: number; caught: number; recall: number | null }>;
   };
   kinds: { kind: string; title: string; severity: Severity; count: number; real: number; fp: number; unclear: number; toolkits: Record<string, number> }[];
-  toolkits: Record<string, { tools: number; compared: number; unmatched: number; spec: string; version: string; ops: number; heldOut: boolean; findings: number; toolsWithFindings: number }>;
+  toolkits: Record<string, { tools: number; compared: number; unmatched: number; spec: string; version: string; ops: number; heldOut: boolean | string; skipped?: string; scopes?: string; findings: number; toolsWithFindings: number }>;
   coverageOnly: { missing_param: number; unknown_param: number };
   stripeVersions: string[];
   findings: Finding[];
@@ -48,7 +50,7 @@ export const SEVERITY: Record<Severity, { color: string; name: string }> = {
 
 export const APP_NAMES: Record<string, string> = {
   gmail: 'Gmail', googlecalendar: 'Google Calendar', googledrive: 'Google Drive', googlesheets: 'Google Sheets', googledocs: 'Google Docs',
-  googletasks: 'Google Tasks', youtube: 'YouTube', github: 'GitHub', stripe: 'Stripe', box: 'Box', jira: 'Jira',
+  googletasks: 'Google Tasks', youtube: 'YouTube', github: 'GitHub', stripe: 'Stripe', box: 'Box', jira: 'Jira', trello: 'Trello', discord: 'Discord', twilio: 'Twilio', slack: 'Slack',
 };
 
 export const pct = (a: number, b: number) => (b ? `${((a / b) * 100).toFixed(a === b ? 0 : 1)}%` : '–');

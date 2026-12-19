@@ -18,6 +18,10 @@ const URLS = {
   'stripe.json': 'https://raw.githubusercontent.com/stripe/openapi/master/openapi/spec3.json',
   'box.json': 'https://raw.githubusercontent.com/box/box-openapi/main/openapi.json',
   'jira.json': 'https://developer.atlassian.com/cloud/jira/platform/swagger-v3.v3.json',
+  'trello.json': 'https://developer.atlassian.com/cloud/trello/swagger.v3.json',
+  'discord.json': 'https://raw.githubusercontent.com/discord/discord-api-spec/main/specs/openapi.json',
+  'twilio.json': 'https://raw.githubusercontent.com/twilio/twilio-oai/main/spec/json/twilio_api_v2010.json',
+  'slack.json': 'https://raw.githubusercontent.com/slackapi/slack-api-specs/master/web-api/slack_web_openapi_v2.json',
 };
 // Older Stripe releases, for dating removed arguments (partb/stripe-history.mjs).
 for (const t of ['v2600', 'v2400', 'v2200', 'v2000', 'v1800', 'v1600', 'v1400', 'v1200'])
@@ -36,5 +40,5 @@ for (const [file, url] of Object.entries(URLS)) {
 const want = new Set(Object.keys(SOURCES));
 const lines = [];
 for await (const t of tools()) if (want.has(t.toolkit?.slug ?? t.toolkit)) lines.push(JSON.stringify(t));
-if (!fs.existsSync('data/partb/tools.jsonl')) fs.writeFileSync('data/partb/tools.jsonl', lines.join('\n') + '\n');
+fs.writeFileSync('data/partb/tools.jsonl', lines.join('\n') + '\n');
 console.log(`${lines.length} catalog tools in ${want.size} toolkits`);

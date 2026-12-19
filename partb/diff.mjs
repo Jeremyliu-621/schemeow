@@ -56,7 +56,8 @@ function align(tool, op) {
 
 const simpleType = (t) => (t === 'number' ? 'integer' : t);
 
-export function diffPair(toolkit, tool, op, { faithful = false } = {}) {
+export function diffPair(toolkit, tool, op, opts = {}) {
+  const { faithful = false } = opts;
   const out = [];
   const add = (kind, extra) => out.push({ kind, severity: KINDS[kind].severity, toolkit, tool: tool.slug, op: op.id, method: op.method, path: op.path, ...extra });
   const tags = new Set(tool.tags ?? []);
@@ -97,7 +98,10 @@ export function diffPair(toolkit, tool, op, { faithful = false } = {}) {
     // Google sends 64-bit integers as JSON strings, so `string` is right for them.
     const scalarQuery = v.in === 'query' && ['string', 'integer', 'boolean'].includes(tt) && ['string', 'integer', 'boolean'].includes(vt);
     const fileField = tt === 'object' && (v.format === 'binary' || /^(file|pic|content|attachment|image)$/i.test(vp));
-    const benign = scalarQuery || fileField || (tt === 'string' && (vt === 'array' || vt === 'object')) || (tt === 'array' && vt === 'string' && v.in === 'query') || (tt === 'string' && /int64/.test(v.format ?? ''));
+    // Form-encoded bodies send every value as text: 1 and "1", a JSON array and its string, are the same.
+    // A string with an enum still has to be one of the values, so that stays a finding.
+    const formText = v.form && ((vt === 'string' && !v.enum) || (tt === 'string' && ['integer', 'boolean'].includes(vt)));
+    const benign = scalarQuery || formText || fileField || (tt === 'string' && (vt === 'array' || vt === 'object')) || (tt === 'array' && vt === 'string' && v.in === 'query') || (tt === 'string' && /int64/.test(v.format ?? ''));
     // Path parameters are interpolated into the URL, where "123" and 123 are the same.
     // Compare against every type the vendor allows (Stripe's trial_end is a timestamp or "now").
     const vts = (v.types?.length ? v.types : [v.type]).map(simpleType);
@@ -125,7 +129,7 @@ export function diffPair(toolkit, tool, op, { faithful = false } = {}) {
   // Composio's scope_requirements say: for each group, any one listed scope is enough. A listed scope the
   // method doesn't accept means a user connected with only that scope passes Composio's check and then
   // gets a 403 from the vendor.
-  if (op.scopes?.length) {
+  if (op.scopes?.length && !opts.otherScopeSystem) {
     const accepted = new Set(op.scopes);
     const groups = (tool.scope_requirements?.all_of?.map((g) => g.any_of ?? []) ?? (tool.scopes?.length ? [tool.scopes] : []))
       .map((g) => g.map((s) => (typeof s === 'string' ? s : (s.all_of ?? []).find((x) => accepted.has(x)) ?? (s.all_of ?? []).join(' + '))));
@@ -148,6 +152,10 @@ if (process.argv[1]?.endsWith('diff.mjs')) {
     const ops = new Map(spec.ops.map((o) => [o.id, o]));
     // GraphQL-based tools can't be compared against a REST spec: their enums and arguments follow the GraphQL schema.
     const isGraphQL = (slug) => /GRAPH_?QL/.test(slug) || tools.get(slug)?.tags?.includes('graphql') || /\bGraphQL\b/.test(tools.get(slug)?.description ?? '');
+    if (SOURCES[tk].stale) {
+      coverage[tk] = { tools: list.length, compared: 0, unmatched: list.filter((m) => !m.op).length, spec: spec.label, version: spec.version, ops: spec.ops.length, skipped: `spec is stale: ${SOURCES[tk].stale}` };
+      continue;
+    }
     const confident = list.filter((m) => m.op && (m.how === 'score' || m.confidence === 'high') && !isGraphQL(m.slug));
     coverage[tk] = { tools: list.length, compared: confident.length, unmatched: list.filter((m) => !m.op).length, spec: spec.label, version: spec.version, ops: spec.ops.length };
     // Does this toolkit copy the vendor's parameter names? If nearly every argument of its tools is a
@@ -161,7 +169,15 @@ if (process.argv[1]?.endsWith('diff.mjs')) {
     }
     const faithful = all > 0 && same / all >= 0.9;
     coverage[tk].faithful = +(same / Math.max(1, all)).toFixed(3);
-    for (const m of confident) findings.push(...diffPair(tk, tools.get(m.slug), ops.get(m.op), { faithful }));
+    // Does the toolkit use the same OAuth scope names as the spec? Trello's Composio tools use classic
+    // scopes (read, write) while the spec lists Atlassian granular ones (read:board:trello). If most of
+    // the toolkit's scopes appear nowhere in the spec, the two use different scope systems: don't compare.
+    const universe = new Set(spec.ops.flatMap((o) => o.scopes ?? []));
+    const used = confident.flatMap((m) => (tools.get(m.slug).scope_requirements?.all_of ?? []).flatMap((g) => (g.any_of ?? []).filter((x) => typeof x === 'string')));
+    const known = used.filter((x) => universe.has(x)).length;
+    const otherScopeSystem = universe.size > 0 && used.length > 0 && known / used.length < 0.5;
+    if (otherScopeSystem) coverage[tk].scopes = `not compared: ${known}/${used.length} of the toolkit's scopes appear in the spec`;
+    for (const m of confident) findings.push(...diffPair(tk, tools.get(m.slug), ops.get(m.op), { faithful, otherScopeSystem }));
   }
   findings.forEach((f, i) => (f.id = `F${String(i + 1).padStart(4, '0')}`));
   fs.writeFileSync('data/partb/findings.json', JSON.stringify({ at: new Date().toISOString(), coverage, findings }, null, 1));

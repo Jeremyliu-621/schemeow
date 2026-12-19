@@ -97,6 +97,28 @@ Object.assign(LABELS, {
   'scope_not_accepted|JIRA_LIST_WEBHOOKS|': ['fp', 'nested all_of scope groups not parsed'],
 });
 
+// Round 2 (Trello, Discord, Twilio, Slack), labeled against the rules frozen in
+// data/partb/frozen-rules-round2.sha256, before changing anything.
+export const ROUND2 = (f) => {
+  if (!['trello', 'discord', 'twilio', 'slack'].includes(f.toolkit)) return null;
+  const k = `${f.kind}|${f.tool}|${f.param ?? ''}`;
+  const specific = {
+    'required_missing|SLACK_CREATE_CHANNEL|is_private': ['fp', 'matcher error: paired with admin.conversations.create'],
+    'scope_not_accepted|SLACK_CREATE_CHANNEL|': ['fp', 'matcher error: paired with admin.conversations.create'],
+    'required_missing|SLACK_CUSTOMIZE_URL_UNFURL|ts': ['unclear', 'chat.unfurl takes channel+ts or unfurl_id+source'],
+    'required_missing|SLACK_CUSTOMIZE_URL_UNFURL|channel': ['unclear', 'chat.unfurl takes channel+ts or unfurl_id+source'],
+    'scope_not_accepted|DISCORD_GET_OPENID_CONNECT_USERINFO|': ['real', '/oauth2/userinfo needs the openid scope'],
+    'enum_invalid|TWILIO_NUMBERS_CREATE_VOICE_VERIFICATION|status_callback_method': ['real', 'Twilio accepts GET or POST'],
+  };
+  if (specific[k]) return specific[k];
+  if (f.kind === 'scope_not_accepted' && f.toolkit === 'trello') return ['fp', 'Composio uses Trello classic OAuth scopes (read, write); the spec lists Atlassian granular scopes'];
+  if (f.kind === 'scope_not_accepted' && f.toolkit === 'slack') return ['fp', "Slack's published spec (2019) predates the chat:write/files:write scopes"];
+  if (f.kind === 'type_mismatch') return ['fp', 'form-encoded field: every value is sent as a string'];
+  if (f.kind === 'required_missing' && f.toolkit === 'trello') return ['real', 'Trello marks it required'];
+  if (f.kind === 'deprecated_endpoint') return ['real', 'vendor marks the operation deprecated'];
+  return null;
+};
+
 // Whole kinds, labeled from a sample (see sampleOf): these follow directly from the spec.
 export const SAMPLED = {
   deprecated_endpoint: ['real', 'vendor marks the operation deprecated; several tools say so in their own description yet stay listed'],
@@ -105,6 +127,7 @@ export const SAMPLED = {
 };
 // Drive tools listing https://www.googleapis.com/auth/docs: not a Drive scope in v2 or v3.
 export const defaultFor = (f) =>
-  f.kind === 'scope_not_accepted' && f.toolkit === 'googledrive' && f.tool_value?.includes('https://www.googleapis.com/auth/docs')
+  ROUND2(f) ??
+  (f.kind === 'scope_not_accepted' && f.toolkit === 'googledrive' && f.tool_value?.includes('https://www.googleapis.com/auth/docs')
     ? ['real', 'auth/docs is not among the scopes Drive v2 or v3 accept']
-    : SAMPLED[f.kind] ?? null;
+    : SAMPLED[f.kind] ?? null);

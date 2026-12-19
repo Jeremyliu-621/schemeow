@@ -81,3 +81,29 @@ if (fs.existsSync(partb)) {
   fs.writeFileSync('src/data/drift.json', JSON.stringify(d));
   console.log('wrote src/data/drift.json', d.totals);
 }
+
+// Healing: how many of the failing tools OpenAI accepts after src/heal.mjs.
+const healFile = '../data/heal-openai.json';
+if (fs.existsSync(healFile)) {
+  const h = JSON.parse(fs.readFileSync(healFile, 'utf8'));
+  const causes = {};
+  for (const [cause, v] of Object.entries(h.byCause)) {
+    const k = [
+      [/native fallback|maxLength/, 'regex needs a length limit'],
+      [/InvalidPattern/, 'regex the SDK refuses'],
+      [/top level|schema must have type/, 'inputs are anyOf/oneOf at the top'],
+      [/name/, 'name not allowed'],
+      [/numeric value/, 'number too large'],
+      [/\$schema/, 'nested $schema'],
+      [/call stack|visits/, 'schema refers to itself'],
+      [/is not a/, 'regex the AI can’t read'],
+      [/Input tokens/, 'tool too big for the model'],
+      [/valid JSON Schema/, 'invalid schema'],
+      [/reference/, 'broken $ref'],
+    ].find(([re]) => re.test(cause))?.[1] ?? cause.slice(0, 60);
+    const c = (causes[k] ??= { tools: 0, fixed: 0 });
+    c.tools += v.tools; c.fixed += v.fixed;
+  }
+  fs.writeFileSync('src/data/heal.json', JSON.stringify({ at: h.at, before: h.failingBefore, fixed: h.fixedNow, exact: h.exactFixes, causes: Object.entries(causes).map(([reason, v]) => ({ reason, ...v })).sort((a, b) => b.tools - a.tools), still: h.stillFailing }));
+  console.log('wrote src/data/heal.json', h.fixedNow, '/', h.failingBefore);
+}

@@ -1,16 +1,15 @@
 {
   "name": "tool-conformance",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Check Composio tools against OpenAI, Anthropic and Gemini, heal the broken ones, and compare them with the vendor APIs. CLI, MCP server and SDK modifier.",
   "scripts": {
     "test": "node --test src/*.test.mjs"
   },
   "keywords": [],
-  "author": "",
+  "author": "Jeremy Liu",
   "license": "ISC",
   "type": "module",
-  "private": "true",
+  "private": true,
   "dependencies": {
     "@anthropic-ai/sdk": "^1.23.0",
     "@composio/anthropic": "^0.12.2",
@@ -18,6 +17,23 @@
     "@composio/core": "^0.36.0",
     "@composio/google": "^0.14.2",
     "@google/genai": "^3.12.0",
-    "openai": "^7.79.0"
-  }
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "openai": "^7.79.0",
+    "zod": "^4.6.7"
+  },
+  "bin": {
+    "tool-conformance": "bin/cli.mjs"
+  },
+  "exports": {
+    ".": "./src/lib.mjs",
+    "./modifier": "./src/modifier.mjs",
+    "./heal": "./src/heal.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "partb",
+    "data/partb/report.json"
+  ],
+  "repository": "github:Jeremyliu-621/tool-conformance"
 }

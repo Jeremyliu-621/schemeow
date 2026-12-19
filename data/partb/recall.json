@@ -1,5 +1,5 @@
 {
- "at": "2026-12-19T08:35:44.384Z",
+ "at": "2026-12-19T09:26:44.405Z",
  "kinds": {
   "enum_invalid": {
    "planted": 150,
@@ -29,8 +29,8 @@
    "misses": []
   },
   "type_mismatch": {
-   "planted": 101,
-   "caught": 101,
+   "planted": 118,
+   "caught": 118,
    "recall": 1,
    "misses": []
   },
