@@ -1,0 +1,18 @@
+{
+  "name": "tool-conformance",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "private": "true",
+  "dependencies": {
+    "@composio/client": "^2.7.0",
+    "@composio/core": "^0.36.0"
+  }
+}

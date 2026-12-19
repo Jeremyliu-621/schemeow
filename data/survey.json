@@ -1,0 +1,149 @@
+{
+  "tools": 147709,
+  "dupes": 15,
+  "toolkits": 2586,
+  "deprecated": 1689,
+  "noAuth": 387,
+  "params": {
+    "median": 3,
+    "p99": 23,
+    "max": 2907
+  },
+  "depth": {
+    "median": 1,
+    "p99": 7,
+    "max": 22
+  },
+  "features": {
+    "enum": {
+      "tools": 37077,
+      "pct": 25.1,
+      "example": "0CODEKIT_HASH_MESSAGE"
+    },
+    "minLength/maxLength": {
+      "tools": 35998,
+      "pct": 24.4,
+      "example": "0CODEKIT_PARSE_UTM_PARAMETERS"
+    },
+    "minimum/maximum": {
+      "tools": 31790,
+      "pct": 21.5,
+      "example": "0XARCHIVE_CLASSIFY_HYPERLIQUID_WALLETS"
+    },
+    "default": {
+      "tools": 30114,
+      "pct": 20.4,
+      "example": "0CODEKIT_FIND_KEYWORDS"
+    },
+    "pattern": {
+      "tools": 18376,
+      "pct": 12.4,
+      "example": "0XARCHIVE_ADD_WEBHOOK_WATCHED_ADDRESS"
+    },
+    "format": {
+      "tools": 12921,
+      "pct": 8.7,
+      "example": "0CODEKIT_PARSE_UTM_PARAMETERS"
+    },
+    "anyOf": {
+      "tools": 12799,
+      "pct": 8.7,
+      "example": "0XARCHIVE_CREATE_WEBHOOK_SUBSCRIPTION"
+    },
+    "minItems/maxItems": {
+      "tools": 10306,
+      "pct": 7,
+      "example": "0CODEKIT_FIND_KEYWORDS"
+    },
+    "no parameters": {
+      "tools": 7834,
+      "pct": 5.3,
+      "example": "0CODEKIT_GET_REMAINING_CREDITS"
+    },
+    "anyOf with null branch": {
+      "tools": 6889,
+      "pct": 4.7,
+      "example": "0XARCHIVE_MCP_GET_ACCOUNT_POSITIONS"
+    },
+    "additionalProperties schema": {
+      "tools": 6446,
+      "pct": 4.4,
+      "example": "0XARCHIVE_MCP_CREATE_WEBHOOK_SUBSCRIPTION"
+    },
+    "const": {
+      "tools": 6145,
+      "pct": 4.2,
+      "example": "0XARCHIVE_LIST_ALL_POSITIONS"
+    },
+    "type array": {
+      "tools": 2705,
+      "pct": 1.8,
+      "example": "0XARCHIVE_MCP_GET_ACCOUNT_POSITIONS"
+    },
+    "oneOf": {
+      "tools": 1576,
+      "pct": 1.1,
+      "example": "ACTIVITYSMITH_MCP_CREATE_WEBHOOK"
+    },
+    "anyOf with 2+ object branches": {
+      "tools": 1453,
+      "pct": 1,
+      "example": "21ST_MCP_VIDEO_APPLY_OPS"
+    },
+    "$ref": {
+      "tools": 535,
+      "pct": 0.4,
+      "example": "0XARCHIVE_MCP_RESOLVE_MARKET_DATA"
+    },
+    "allOf": {
+      "tools": 527,
+      "pct": 0.4,
+      "example": "APOLLO_MCP_APOLLO_SEQUENCES_CREATE"
+    },
+    "$defs": {
+      "tools": 474,
+      "pct": 0.3,
+      "example": "AIRBRIDGE_MCP_GET_EVENT_TAXONOMY"
+    },
+    "if/then": {
+      "tools": 384,
+      "pct": 0.3,
+      "example": "AIROPS_MCP_CREATE_ACTION_GRID"
+    },
+    "free-form nested object": {
+      "tools": 338,
+      "pct": 0.2,
+      "example": "21ST_MCP_GET_INSPIRATION"
+    },
+    "oneOf with null branch": {
+      "tools": 202,
+      "pct": 0.1,
+      "example": "AZURE_DEVOPS_ARTIFACTS_FEED_MANAGEMENT_CREATE_FEED"
+    },
+    "nullable: true (OpenAPI)": {
+      "tools": 147,
+      "pct": 0.1,
+      "example": "21ST_MCP_EDIT_TAKE"
+    },
+    "array without items": {
+      "tools": 91,
+      "pct": 0.1,
+      "example": "A1LANE_MCP_SUBMIT_BATCH"
+    },
+    "not": {
+      "tools": 74,
+      "pct": 0.1,
+      "example": "AIRTABLE_MCP_LIST_WORKSPACES"
+    },
+    "patternProperties": {
+      "tools": 20,
+      "pct": 0,
+      "example": "ADA_CREATE_END_USER"
+    },
+    "root not type: object": {
+      "tools": 8,
+      "pct": 0,
+      "example": "FLUTTERWAVE_CREATE_PAYMENT_METHOD"
+    }
+  }
+}
