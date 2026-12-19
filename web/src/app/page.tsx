@@ -40,7 +40,6 @@ export default function Landing() {
 
       <section className="relative h-[86vh] min-h-[600px] max-h-[820px] border-b border-line overflow-hidden">
         <AsciiFlow className="absolute inset-0 w-full h-full" />
-        <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_44%_40%_at_50%_50%,var(--bg)_55%,transparent_100%)]" />
         <div className="relative h-full flex flex-col items-center justify-center text-center px-6">
           <h1 className="text-[36px] sm:text-[48px] lg:text-[60px] font-light max-w-[17ch] text-balance">
             {fmt(broken)} broken Composio tools in. Working tools out.

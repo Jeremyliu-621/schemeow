@@ -61,7 +61,7 @@ export default function AsciiFlow({ className = '' }: { className?: string }) {
       const mid = cols / 2;
       for (let r = 0; r < rows; r++) {
         const v = (r + 0.5) / rows - 0.5; // -0.5 .. 0.5
-        const speed = 7 + hash(r, 1) * 3;
+        const speed = 2.2 + hash(r, 1) * 1.3; // cells per second
         const seed = Math.floor(hash(r, 2) * 400);
         for (let c = 0; c < cols; c++) {
           const u = (c + 0.5) / cols; // 0 .. 1
@@ -71,8 +71,8 @@ export default function AsciiFlow({ className = '' }: { className?: string }) {
             // tangled ribbons that arc and drift, converging on the middle
             const f = Math.pow((0.5 - u) / 0.5, 1.15); // 1 at the edge, 0 in the middle
             for (let k = 0; k < STREAMS.length; k++) {
-              const sweep = Math.sin(u * 5.5 + k * 2.1 + t * 0.35) * 0.12 * f; // big slow arcs
-              const shiver = Math.sin(u * 23 + k * 4.3 + t * 1.6) * 0.012 * f; // small fast wobble
+              const sweep = Math.sin(u * 5.5 + k * 2.1 + t * 0.15) * 0.12 * f; // big slow arcs
+              const shiver = Math.sin(u * 23 + k * 4.3 + t * 0.7) * 0.012 * f; // small fast wobble
               const y = STREAMS[k] * f + sweep + shiver;
               const th = (0.008 + 0.045 * f) * (0.6 + 0.8 * hash(k, 9)); // some fat, some thin
               const d = (v - y) / th;
@@ -85,7 +85,7 @@ export default function AsciiFlow({ className = '' }: { className?: string }) {
             // shift whole lanes by whole rows, in steps a few columns wide, so text stays readable
             const step = Math.floor(c / 6) * 6;
             const us = (step + 0.5) / cols;
-            const shift = Math.round(Math.sin(us * 4.2 - t * 0.45) * 0.07 * g * rows);
+            const shift = Math.round(Math.sin(us * 4.2 - t * 0.2) * 0.07 * g * rows);
             const rr = r - shift;
             const vv = v - shift / rows;
             if (rr % 2 === 0 && Math.abs(vv) < 0.47 * g) inten = 0.95;
@@ -93,20 +93,20 @@ export default function AsciiFlow({ className = '' }: { className?: string }) {
           if (inten < 0.12) continue;
 
           // keep the headline readable
-          const cx = (c - mid) / Math.max(cols * 0.3, 360 / CW);
-          const cy = v / 0.36;
+          const cx = (c - mid) / (cols * 0.25);
+          const cy = v / 0.3;
           const e = cx * cx + cy * cy;
-          const clear = e < 1 ? 0 : Math.min(1, (e - 1) / 0.6); // nothing inside the oval, fade in just outside it
+          const clear = e < 1 ? Math.pow(e, 2.5) : 1;
           const alpha = Math.min(1, inten * clear * (good ? 0.85 : 0.95));
           if (alpha < 0.05) continue;
 
           const off = Math.floor(c - t * speed) + seed;
           const src = good ? GOOD : BAD;
           let ch = src[((off % src.length) + src.length) % src.length];
-          if (!good && hash(c + Math.floor(t * 7), r) < 0.22) ch = GLITCH[Math.floor(hash(c, r + Math.floor(t * 5)) * GLITCH.length)];
+          if (!good && hash(c + Math.floor(t * 2.5), r) < 0.22) ch = GLITCH[Math.floor(hash(c, r + Math.floor(t * 2)) * GLITCH.length)];
           if (ch === ' ') continue;
           const rgb = good ? GOOD_RGB : BAD_RGB;
-          const jitter = good ? 0 : (hash(c, r + Math.floor(t * 9)) - 0.5) * 3;
+          const jitter = good ? 0 : (hash(c, r + Math.floor(t * 3)) - 0.5) * 3;
           ctx.fillStyle = `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${alpha.toFixed(3)})`;
           ctx.fillText(ch, c * CW, r * CH + CH / 2 + jitter);
         }
