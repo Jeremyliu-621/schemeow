@@ -1,7 +1,9 @@
 import Link from 'next/link';
 import { fmt, healStats, results } from '@/lib/results';
 import { NAV } from '@/lib/nav';
-import NameWall from '@/components/NameWall';
+import DriftFeed from '@/components/DriftFeed';
+import Upstream from '@/components/Upstream';
+import Proof from '@/components/Proof';
 import ToolJourney from '@/components/ToolJourney';
 import UseExplorer from '@/components/UseExplorer';
 import AsciiFlow from '@/components/AsciiFlow';
@@ -35,9 +37,10 @@ export default function Landing() {
           </Link>
           <div className="hidden lg:flex absolute left-1/2 -translate-x-1/2 items-center gap-8 text-[14px] font-medium text-body">
             <a href="#dashboard" className="hover:text-ink">Dashboard</a>
-            <a href="#catalog" className="hover:text-ink">Catalog</a>
             <a href="#how" className="hover:text-ink">How it works</a>
             <a href="#use" className="hover:text-ink">Use it</a>
+            <a href="#drift" className="hover:text-ink">API drift</a>
+            <a href="#upstream" className="hover:text-ink">Upstream fix</a>
             <a href="https://github.com/Jeremyliu-621/tool-conformance" className="hover:text-ink">GitHub</a>
           </div>
           <Link href="/dashboard" className="text-[14px] font-medium px-5 py-1.5 rounded-[var(--radius)] bg-peach border border-ink hover:bg-[#f2c4bf]">
@@ -121,16 +124,24 @@ export default function Landing() {
         </div>
       </header>
 
-      <Band id="catalog" title="The apps that break" body={<>Every app in Composio’s catalog with a tool that breaks, {fmt(results.totalToolkits)} apps checked. The bigger the name, the more of its tools break. Crossed out means the whole app fails to load.</>}>
-        <NameWall />
-      </Band>
-
       <Band id="how" title="What happens to one tool" body="A real tool from the catalog goes through the same checks an app would hit. When one fails, the fixer rewrites the tool and the checks run again.">
         <ToolJourney />
       </Band>
 
       <Band id="use" title="Use it" body="The same checker and fixer, wherever your tools are loaded.">
         <UseExplorer />
+      </Band>
+
+      <Band id="drift" title="Where tools disagree with the vendor’s API" body="A second checker compares Composio’s tools with each vendor’s own published API spec. These are the findings confirmed by hand. Hover the feed to pause it.">
+        <DriftFeed />
+      </Band>
+
+      <Band id="upstream" title="Fixing it at the source" body="The fixer patches tools as they load. The lasting fix is a few changes inside Composio. This is where each broken tool would be fixed for good.">
+        <Upstream />
+      </Band>
+
+      <Band id="proof" title="How we know it’s right" body="Every number on this page is backed by a check that can fail. These are the ones that matter most.">
+        <Proof />
       </Band>
 
       <footer>

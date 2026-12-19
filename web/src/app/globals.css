@@ -89,3 +89,10 @@ h3 { font-weight: 400; letter-spacing: -0.02em; line-height: 1.2; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
+
+/* landing: drift feed scrolls up; the list is doubled so -50% loops seamlessly */
+@keyframes feed-up {
+  from { transform: translateY(0); }
+  to { transform: translateY(calc(-50% - 6px)); }
+}
+.feed-up { animation: feed-up linear infinite; }
