@@ -163,7 +163,7 @@ export default function Landing() {
         </div>
         <div className={`${W} ${P} flex items-center gap-4 sm:gap-8 pt-4 pb-10`}>
           <FooterMark className="flex-1 min-w-0 h-[110px] sm:h-[190px] lg:h-[250px]" />
-          <CatMark meow className="h-[84px] sm:h-[150px] lg:h-[200px] w-auto opacity-60" />
+          <CatMark meow className="h-[64px] sm:h-[116px] lg:h-[156px] w-auto opacity-60" />
         </div>
       </footer>
     </div>
