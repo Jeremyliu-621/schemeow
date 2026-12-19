@@ -23,7 +23,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
       >
         <div className="h-[52px] px-5 flex items-center justify-between border-b border-line shrink-0">
           <Link href="/" className="text-[15px] font-semibold tracking-tight">
-            tool check
+            <span className="font-mono text-[13px] font-normal text-bad mr-1.5 tracking-[-0.12em]" aria-hidden>=^.^=</span>schemeow
           </Link>
           <button className="lg:hidden text-muted" onClick={() => setOpen(false)} aria-label="Close menu">
             <X size={16} />

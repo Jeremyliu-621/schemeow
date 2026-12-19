@@ -261,7 +261,7 @@ export default function ToolJourney() {
             <div className="my-2.5 flex justify-center">
               <div className={`px-5 py-2 rounded-full border bg-paper text-[15px] font-medium tracking-tight flex items-center gap-2 transition-all duration-500 shadow-[0_6px_20px_-8px_rgba(0,0,0,0.25)] ${fixing ? 'border-ink scale-[1.04]' : 'border-line-strong'}`}>
                 <Wrench size={15} className={fixing ? 'text-ink' : 'text-muted'} />
-                {fixing ? 'Fixing…' : 'tool check'}
+                {fixing ? 'Fixing…' : 'schemeow'}
               </div>
             </div>
 

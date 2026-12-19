@@ -4,7 +4,7 @@ import { GeistMono } from 'geist/font/mono';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Composio tool conformance',
+  title: 'schemeow: Composio tools, checked and fixed',
   description: 'Every tool in the Composio catalog, checked against the OpenAI, Anthropic and Gemini APIs through Composio’s own SDK.',
 };
 

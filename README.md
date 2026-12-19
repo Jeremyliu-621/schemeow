@@ -1,4 +1,6 @@
-# tool-conformance
+# schemeow =^.^=
+
+*Composio tools, checked and fixed.* (The repo and CLI are still called `tool-conformance`.)
 
 Do Composio's tools actually work with the AI you hand them to?
 
